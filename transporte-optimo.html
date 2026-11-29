@@ -614,6 +614,11 @@ body.arrastrando #cuadernos{transition:none}
 // alguien anade un \newcommand al Overleaf, la web lo ensena como codigo crudo.
 // NO se convierten formulas: MathJax las lee tal cual del texto del DOM.
 window.MathJax = {
+  // Composicion PEREZOSA: solo se componen las formulas que entran en
+  // pantalla. convexa trae ~14 000 formulas y ~11 000 estan escondidas (las
+  // otras dos versiones y las pruebas plegadas); componerlas todas al cargar
+  // costaba unos 12 s. Lo escondido se compone al abrirlo.
+  loader: {load: ['ui/lazy']},
   tex: {
     inlineMath: [['$','$']],
     displayMath: [['\\[','\\]'], ['$$','$$']],
@@ -639,7 +644,7 @@ window.MathJax = {
   }
 };
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head>
 <body>
 

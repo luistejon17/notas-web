@@ -614,6 +614,11 @@ body.arrastrando #cuadernos{transition:none}
 // alguien anade un \newcommand al Overleaf, la web lo ensena como codigo crudo.
 // NO se convierten formulas: MathJax las lee tal cual del texto del DOM.
 window.MathJax = {
+  // Composicion PEREZOSA: solo se componen las formulas que entran en
+  // pantalla. convexa trae ~14 000 formulas y ~11 000 estan escondidas (las
+  // otras dos versiones y las pruebas plegadas); componerlas todas al cargar
+  // costaba unos 12 s. Lo escondido se compone al abrirlo.
+  loader: {load: ['ui/lazy']},
   tex: {
     inlineMath: [['$','$']],
     displayMath: [['\\[','\\]'], ['$$','$$']],
@@ -639,7 +644,7 @@ window.MathJax = {
   }
 };
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head>
 <body>
 
@@ -3887,9 +3892,7 @@ minimizar lo que gana $J_{2}$, y $J_{2}$ maximizarlo. Con estrategias puras,</p>
   \max_{j}\ \min_{i}\ e_{i}\trans Ae_{j}\le\min_{i}\ \max_{j}\ e_{i}\trans Ae_{j},
 \]</div>
 <p>y la desigualdad puede ser estricta: con
-$A=</p>
-<div class="display">\begin{pmatrix}1&amp;-1\\-1&amp;1\end{pmatrix}</div>
-<p>$ el lado izquierdo vale $-1$ y el
+$A=\begin{pmatrix}1&amp;-1\\-1&amp;1\end{pmatrix}$ el lado izquierdo vale $-1$ y el
 derecho $1$.</p></div></div>
 <div class="stmt corolario" id="clase-c19:cor-von-neumann"><div class="head">Corolario teorema minimax de von Neumann</div><div class="body"><p>Si los jugadores aleatorizan su decisión,</p>
 <div class="display">\[
@@ -4964,12 +4967,8 @@ $\min_{x,t}t$ sujeto a la LMI $tI-M_{0}-\sum_{i}x_{i}M_{i}\succeq0$.</p></div>
   \begin{pmatrix}X&amp;Z\\Z\trans&amp;Y\end{pmatrix}\succeq0.
 \]</div>
 <p>Con $k=1$: $t\ge z\trans X^{-1}z$ si y solo si
-$</p>
-<div class="display">\begin{pmatrix}X&amp;z\\z\trans&amp;t\end{pmatrix}</div>
-<p>\succeq0$.</p></div></div>
-<button class="proof-btn" type="button" aria-expanded="false" data-t="clase-convexa-p206">Ver demostración</button><div class="proof" id="clase-convexa-p206"><p>Con $P=</p>
-<div class="display">\begin{pmatrix}I&amp;-X^{-1}Z\\0&amp;I\end{pmatrix}</div>
-<p>$, que es invertible,</p>
+$\begin{pmatrix}X&amp;z\\z\trans&amp;t\end{pmatrix}\succeq0$.</p></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="clase-convexa-p206">Ver demostración</button><div class="proof" id="clase-convexa-p206"><p>Con $P=\begin{pmatrix}I&amp;-X^{-1}Z\\0&amp;I\end{pmatrix}$, que es invertible,</p>
 <div class="display">\[
   P\trans\begin{pmatrix}X&amp;Z\\Z\trans&amp;Y\end{pmatrix}P
   =\begin{pmatrix}X&amp;0\\0&amp;Y-Z\trans X^{-1}Z\end{pmatrix},
@@ -7946,9 +7945,7 @@ $z,\lambda&gt;0$, resuelven el sistema con el método de Newton y hacen tender $
 a $0$.</p></div></div>
 <div class="stmt observacion" id="general-c18:obs-qp-igualdades"><div class="head">Observación <sup style="color:#c0392b;font-weight:700">+</sup></div><div class="body"><p>Sin desigualdades, las condiciones KKT son el sistema
 $Qx^{*}+A^{*}\nu^{*}=-c$, $Ax^{*}=b$, que en $\R^{n}$ es el sistema lineal por
-bloques con matriz $</p>
-<div class="display">\begin{pmatrix}Q&amp;A\trans\\A&amp;0\end{pmatrix}</div>
-<p>$.</p></div></div>
+bloques con matriz $\begin{pmatrix}Q&amp;A\trans\\A&amp;0\end{pmatrix}$.</p></div></div>
 <div class="stmt observacion" id="general-c18:obs-activas"><div class="head">Observación restricciones activas<sup style="color:#c0392b;font-weight:700">+</sup></div><div class="body"><p>Una restricción inactiva tiene multiplicador cero, y el recíproco es falso: en
 $\min x^{2}$ sujeto a $x\le0$ la restricción está activa en $0$ y
 $\lambda^{*}=0$.</p></div></div>
@@ -8033,9 +8030,7 @@ anterior no sale de este teorema.</p></div></div>
 <div class="stmt ejemplo" id="general-c19:ej-juego"><div class="head">Ejemplo juego matricial de suma cero</div><div class="body"><p>Si $J_{1}$ escoge la fila $i$ de una matriz $A$ de tamaño $n\times m$, $J_{2}$
 la columna $j$, y $J_{2}$ gana $A_{ij}$, entonces
 $\max_{j}\min_{i}A_{ij}\le\min_{i}\max_{j}A_{ij}$, y puede ser estricta: con
-$A=</p>
-<div class="display">\begin{pmatrix}1&amp;-1\\-1&amp;1\end{pmatrix}</div>
-<p>$ vale $-1&lt;1$.</p></div></div>
+$A=\begin{pmatrix}1&amp;-1\\-1&amp;1\end{pmatrix}$ vale $-1&lt;1$.</p></div></div>
 <div class="stmt corolario" id="general-c19:cor-von-neumann"><div class="head">Corolario teorema minimax de von Neumann</div><div class="body"><p>$\min_{x\in\simplex_{n}}\max_{y\in\simplex_{m}}x\trans Ay=\max_{y\in\simplex_{m}}\min_{x\in\simplex_{n}}x\trans Ay$.</p></div></div>
 <button class="proof-btn" type="button" aria-expanded="false" data-t="general-convexa-p146">Ver demostración</button><div class="proof" id="general-convexa-p146"><p>Es el teorema de Sion sobre dos símplex.</p></div>
 <div class="stmt observacion" id="general-c19:obs-juego-vertices"><div class="head">Observación <sup style="color:#c0392b;font-weight:700">+</sup></div><div class="body"><p>$\max_{y\in\simplex_{m}}x\trans Ay=\max_{j}(A\trans x)_{j}$ y
@@ -8777,12 +8772,8 @@ $\min_{x,t}t$ sujeto a la LMI $tI-M_{0}-\sum_{i}x_{i}M_{i}\succeq0$.</p></div>
   \begin{pmatrix}X&amp;Z\\Z\trans&amp;Y\end{pmatrix}\succeq0.
 \]</div>
 <p>Con $k=1$: $t\ge z\trans X^{-1}z$ si y solo si
-$</p>
-<div class="display">\begin{pmatrix}X&amp;z\\z\trans&amp;t\end{pmatrix}</div>
-<p>\succeq0$.</p></div></div>
-<button class="proof-btn" type="button" aria-expanded="false" data-t="general-convexa-p197">Ver demostración</button><div class="proof" id="general-convexa-p197"><p>Con $P=</p>
-<div class="display">\begin{pmatrix}I&amp;-X^{-1}Z\\0&amp;I\end{pmatrix}</div>
-<p>$, que es invertible,</p>
+$\begin{pmatrix}X&amp;z\\z\trans&amp;t\end{pmatrix}\succeq0$.</p></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="general-convexa-p197">Ver demostración</button><div class="proof" id="general-convexa-p197"><p>Con $P=\begin{pmatrix}I&amp;-X^{-1}Z\\0&amp;I\end{pmatrix}$, que es invertible,</p>
 <div class="display">\[
   P\trans\begin{pmatrix}X&amp;Z\\Z\trans&amp;Y\end{pmatrix}P
   =\begin{pmatrix}X&amp;0\\0&amp;Y-Z\trans X^{-1}Z\end{pmatrix},
@@ -11972,9 +11963,7 @@ métodos de punto interior la cambian por $Z\lambda=\mu\1$, resuelven con Newton
 y hacen tender $\mu$ a $0$.</p></div></div>
 <div class="stmt observacion" id="ambas-c18:obs-qp-igualdades"><div class="head">Observación <sup style="color:#c0392b;font-weight:700">+</sup></div><div class="body"><p>Sin desigualdades, las condiciones KKT son el sistema
 $Qx^{*}+A^{*}\nu^{*}=-c$, $Ax^{*}=b$, que en $\R^{n}$ es el sistema lineal por
-bloques con matriz $</p>
-<div class="display">\begin{pmatrix}Q&amp;A\trans\\A&amp;0\end{pmatrix}</div>
-<p>$.</p></div></div>
+bloques con matriz $\begin{pmatrix}Q&amp;A\trans\\A&amp;0\end{pmatrix}$.</p></div></div>
 <div class="stmt observacion" id="ambas-c18:obs-activas"><div class="head">Observación restricciones activas<sup style="color:#c0392b;font-weight:700">+</sup></div><div class="body"><p>Una restricción inactiva tiene multiplicador cero, y no al revés: en $\min x^{2}$
 sujeto a $x\le0$ la restricción está activa y $\lambda^{*}=0$.</p></div></div>
 <h3 id="ambas-convexa-x31">Puntos de silla</h3>
@@ -12655,11 +12644,7 @@ $\lambda_{\max}(M_{0}+\sum_{i}x_{i}M_{i})$ es un SDP.</p></div><button class="pr
 y solo si $t\ge\lambda_{\max}(M)$. Así, $\min_{x}\lambda_{\max}(M(x))$ es
 $\min_{x,t}t$ sujeto a la LMI $tI-M_{0}-\sum_{i}x_{i}M_{i}\succeq0$.</p></div></div>
 <div class="stmt proposicion" id="ambas-c21:prop-schur"><div class="head">Proposición complemento de Schur</div><div class="body"><p>Si $X\succ0$, $Y\succeq Z\trans X^{-1}Z$ si y solo si
-$</p>
-<div class="display">\begin{pmatrix}X&amp;Z\\Z\trans&amp;Y\end{pmatrix}</div>
-<p>\succeq0$.</p></div><button class="proof-btn" type="button" aria-expanded="false" data-t="ambas-convexa-p244" data-titulo="1">Demostración (la misma en ℝⁿ y en ℋ)</button><div class="proof" id="ambas-convexa-p244"><p>Con $P=</p>
-<div class="display">\begin{pmatrix}I&amp;-X^{-1}Z\\0&amp;I\end{pmatrix}</div>
-<p>$, que es invertible,</p>
+$\begin{pmatrix}X&amp;Z\\Z\trans&amp;Y\end{pmatrix}\succeq0$.</p></div><button class="proof-btn" type="button" aria-expanded="false" data-t="ambas-convexa-p244" data-titulo="1">Demostración (la misma en ℝⁿ y en ℋ)</button><div class="proof" id="ambas-convexa-p244"><p>Con $P=\begin{pmatrix}I&amp;-X^{-1}Z\\0&amp;I\end{pmatrix}$, que es invertible,</p>
 <div class="display">\[
   P\trans\begin{pmatrix}X&amp;Z\\Z\trans&amp;Y\end{pmatrix}P
   =\begin{pmatrix}X&amp;0\\0&amp;Y-Z\trans X^{-1}Z\end{pmatrix},
@@ -12681,9 +12666,7 @@ su valor es mayor o igual.</p></div></div>
 <div class="stmt ejemplo" id="ambas-c21:ej-diseno"><div class="head">Ejemplo diseño de experimentos</div><div class="body"><p>Con $a_{1},\dots,a_{m}$ que generan $\R^{n}$ y $M(x)=\sum_{i}x_{i}a_{i}a_{i}\trans$,
 $\min_{x\in\simplex_{m}}\Tr(M(x)^{-1})$ tiene el valor del SDP
 $\min\Tr(Y)$ sujeto a $x\in\simplex_{m}$ y
-$</p>
-<div class="display">\begin{pmatrix}M(x)&amp;I\\I&amp;Y\end{pmatrix}</div>
-<p>\succeq0$.</p></div><button class="proof-btn" type="button" aria-expanded="false" data-t="ambas-convexa-p246" data-titulo="1">Demostración (la misma en ℝⁿ y en ℋ)</button><div class="proof" id="ambas-convexa-p246"><p>Si la matriz por bloques es semidefinida positiva y $M(x)v=0$, con $w=-\varepsilon v$ la
+$\begin{pmatrix}M(x)&amp;I\\I&amp;Y\end{pmatrix}\succeq0$.</p></div><button class="proof-btn" type="button" aria-expanded="false" data-t="ambas-convexa-p246" data-titulo="1">Demostración (la misma en ℝⁿ y en ℋ)</button><div class="proof" id="ambas-convexa-p246"><p>Si la matriz por bloques es semidefinida positiva y $M(x)v=0$, con $w=-\varepsilon v$ la
 forma vale $-2\varepsilon\norm{v}^{2}+\varepsilon^{2}v\trans Yv$, que es negativa para
 $\varepsilon&gt;0$ pequeño salvo si $v=0$; así, $M(x)\succ0$. Con eso, el complemento de
 Schur con $Z=I$ dice que la restricción es $Y\succeq M(x)^{-1}$, que da

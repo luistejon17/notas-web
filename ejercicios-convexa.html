@@ -614,6 +614,11 @@ body.arrastrando #cuadernos{transition:none}
 // alguien anade un \newcommand al Overleaf, la web lo ensena como codigo crudo.
 // NO se convierten formulas: MathJax las lee tal cual del texto del DOM.
 window.MathJax = {
+  // Composicion PEREZOSA: solo se componen las formulas que entran en
+  // pantalla. convexa trae ~14 000 formulas y ~11 000 estan escondidas (las
+  // otras dos versiones y las pruebas plegadas); componerlas todas al cargar
+  // costaba unos 12 s. Lo escondido se compone al abrirlo.
+  loader: {load: ['ui/lazy']},
   tex: {
     inlineMath: [['$','$']],
     displayMath: [['\\[','\\]'], ['$$','$$']],
@@ -639,7 +644,7 @@ window.MathJax = {
   }
 };
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head>
 <body>
 
@@ -5737,9 +5742,7 @@ $\Phi(x, y)=x y$. Determine exactamente los pasos para los cuales converge y el
 paso que minimiza el radio espectral.</p></div></div>
 <button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p113" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p113"><p>En <a class="ext" href="convexa.html#clase-c19:ej-bilineal" target="_blank" rel="noopener">el problema bilineal</a>, $Z=\mathbb{R}^{2}$ y
 $F(z)=Bz$ con
-$B=</p>
-<div class="display">\begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix}</div>
-<p>$, $B^{2}=-I$. El
+$B=\begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix}$, $B^{2}=-I$. El
 <a class="ext" href="convexa.html#clase-c19:def-extragradiente" target="_blank" rel="noopener">extragradiente</a> con paso $\alpha&gt;0$ es</p>
 <div class="display">\[
   w^{k}=z^{k}-\alpha Bz^{k},\qquad
@@ -5876,9 +5879,7 @@ $T(x, y)=(y,-x)$.</p>
     con la norma de $I-\gamma T$.</p></li><li><p>Explique por qué el paso implícito $z^{k+1}=J_{\gamma T}\left(z^{k}\right)$
     es contractivo mientras el paso explícito
     $z^{k+1}=z^{k}-\gamma T\left(z^{k}\right)$ es expansivo.</p></li></ol></div></div>
-<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p116" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p116"><p>$T=B=</p>
-<div class="display">\begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix}</div>
-<p>$, con $B\trans=-B$, $B\trans B=I$ y
+<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p116" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p116"><p>$T=B=\begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix}$, con $B\trans=-B$, $B\trans B=I$ y
 $\langle Bz,z\rangle=0$ para todo $z$.</p>
 <p><em>a)</em> $\langle Tz-Tw,z-w\rangle=\langle B(z-w),z-w\rangle=0\geq0$:
 <a class="ext" href="convexa.html#clase-c20:def-monotono" target="_blank" rel="noopener">monótono</a>. No es fuertemente monótono, pues
@@ -6294,9 +6295,7 @@ $s=\frac12\lVert Ax-b\rVert^{2}$ y $w_{i}=\lvert x_{i}\rvert$, así que el valor
 restricción semidefinida lineal en $(x, t)$, y compárela con su representación
 mediante un cono de segundo orden rotado.</p></div></div>
 <button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p122" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p122"><p>Sean $M$ la matriz por bloques, $S=A-BC^{-1}B\trans$ y
-$E=</p>
-<div class="display">\begin{pmatrix}I&amp;-BC^{-1}\\0&amp;I\end{pmatrix}</div>
-<p>$, invertible. Entonces</p>
+$E=\begin{pmatrix}I&amp;-BC^{-1}\\0&amp;I\end{pmatrix}$, invertible. Entonces</p>
 <div class="display">\[
   EM=\begin{pmatrix}S&amp;0\\B\trans&amp;C\end{pmatrix},
   \qquad
@@ -6321,9 +6320,7 @@ decir $(Bx-d,\ t,\ \frac12)\in\Qcono{r}_{p+2}$: un vector de $p+2$ entradas en v
 de una matriz con $(p+1)^{2}$. Las dos describen el mismo conjunto, pero la
 cónica de segundo orden es más barata. De hecho la LMI de arriba es de la forma
 <em>flecha</em>, y toda restricción de segundo orden es una LMI de ese tipo:
-$(t,u)\in\Qcono{k+1}\iff</p>
-<div class="display">\begin{pmatrix}t&amp;u\trans\\u&amp;tI\end{pmatrix}</div>
-<p>\succeq0$
+$(t,u)\in\Qcono{k+1}\iff\begin{pmatrix}t&amp;u\trans\\u&amp;tI\end{pmatrix}\succeq0$
 (Schur con $C=tI$ si $t&gt;0$).  □</p></div>
 <div class="stmt ejercicio" id="ej:t16-3"><div class="head">Ejercicio 3</div><div class="body"><p>Sea $B \in \mathbb{R}^{p \times q}$ y denote por $\|B\|_{2}$ su norma espectral
 (el mayor valor singular).</p>
@@ -6348,9 +6345,7 @@ $(t,u)\in\Qcono{k+1}\iff</p>
 <p>porque los valores propios de $BB\trans$ son los cuadrados de los valores
 singulares de $B$, y $t&gt;0$.  □</p>
 <p><em>b)</em> $t=0$: $\lVert B\rVert_{2}\leq0\iff B=0$, y
-$M_{0}=</p>
-<div class="display">\begin{pmatrix}0&amp;B\\B\trans&amp;0\end{pmatrix}</div>
-<p>$. Si $B=0$, $M_{0}=0\succeq0$.
+$M_{0}=\begin{pmatrix}0&amp;B\\B\trans&amp;0\end{pmatrix}$. Si $B=0$, $M_{0}=0\succeq0$.
 Si $B_{ij}\neq0$, con $v=(e_{i},-\operatorname{sgn}(B_{ij})e_{j})$,
 $v\trans M_{0}v=2e_{i}\trans B(-\operatorname{sgn}(B_{ij})e_{j})=-2\lvert B_{ij}\rvert&lt;0$
 $\Rightarrow M_{0}\not\succeq0$. Así vale la equivalencia.</p>
@@ -6364,11 +6359,7 @@ por a) y b):</p>
   \begin{pmatrix}tI_{p}&amp;B(x)\\B(x)\trans&amp;tI_{q}\end{pmatrix}\succeq0,\qquad Gx\leq h .
 \]</div>
 <p>La primera es una LMI en $(x,t)$:
-$tI_{p+q}+\sum_{i}x_{i}</p>
-<div class="display">\begin{pmatrix}0&amp;B_{i}\\B_{i}\trans&amp;0\end{pmatrix}</div>
-<p>+</p>
-<div class="display">\begin{pmatrix}0&amp;B_{0}\\B_{0}\trans&amp;0\end{pmatrix}</div>
-<p>\succeq0$,
+$tI_{p+q}+\sum_{i}x_{i}\begin{pmatrix}0&amp;B_{i}\\B_{i}\trans&amp;0\end{pmatrix}+\begin{pmatrix}0&amp;B_{0}\\B_{0}\trans&amp;0\end{pmatrix}\succeq0$,
 y la segunda es $\operatorname{diag}(h-Gx)\succeq0$, que se pone como otro bloque
 diagonal.  □</p></div>
 <div class="stmt ejercicio" id="ej:t16-4"><div class="head">Ejercicio 4</div><div class="body"><p>Sean $C, A_{1}, \ldots, A_{m} \in \mathbb{S}^{n}$, $b \in \mathbb{R}^{m}$ y
