@@ -240,6 +240,13 @@ button.term{
    enlace. Un enlace muerto es peor, porque parece que funciona. */
 .xref.muerta{color:var(--muted); text-decoration:none}
 
+/* Un \href o una macro de enlace (\notas): va a OTRA pagina, en pestaña
+   nueva. La flechita lo distingue de un \ref, que se queda en esta. */
+a.ext{text-decoration:underline; text-decoration-thickness:1px;
+  text-underline-offset:2px}
+a.ext::after{content:"\2197"; font-size:.75em; margin-left:.1em;
+  vertical-align:super; line-height:0}
+
 .display{overflow-x:auto; overflow-y:hidden; margin:1.1em 0; padding:.15em 0}
 
 /* Tablas de \begin{tabular}, con filetes a la manera de booktabs. El
@@ -626,6 +633,7 @@ window.MathJax = {
     pageReady(){
       return MathJax.startup.defaultPageReady().then(() => {
         if(window.reconstruyeIndice) window.reconstruyeIndice();
+        if(window.irAnclaInicial) window.irAnclaInicial();
       });
     }
   }
@@ -13472,9 +13480,17 @@ $("#toc").addEventListener("click", e => {
 
 /* El idioma va ANTES de construir el indice: decide de que documento se
    construye. */
+/* Un enlace que llega con #<idioma>-<label> (el compendio de ejercicios cita
+   asi las notas, con #clase-c18:teo-farkas) manda sobre el idioma guardado:
+   si no, el ancla esta en el documento escondido y el navegador no se mueve. */
+const hashInicial = (() => {
+  try{ return decodeURIComponent(location.hash.slice(1)); }catch(e){ return ""; }
+})();
 if(CFG.idiomas.length > 1){
+  const delHash = CFG.idiomas.find(x => x.id && hashInicial.startsWith(x.id + "-"));
   const g = recordado("idioma");
-  setIdioma(CFG.idiomas.some(x => x.id === g) ? g : CFG.idiomas[0].id);
+  setIdioma(delHash ? delHash.id
+            : (CFG.idiomas.some(x => x.id === g) ? g : CFG.idiomas[0].id));
 }
 construyeIndice();
 refrescaBotonGlobal();
@@ -13487,6 +13503,17 @@ if(CFG.notaciones.length){
   const guardada = recordado("nota");
   const valida = CFG.notaciones.some(x => x.id === guardada);
   setNota(valida ? guardada : CFG.notaciones[0].id);
+}
+/* El salto al ancla se rehace a mano: al cargar, el documento de ese idioma
+   pudo estar escondido, y MathJax mueve todo al pintar las formulas. */
+if(hashInicial && !CFG.artefacto){
+  const irAncla = () => {
+    const d = document.getElementById(hashInicial);
+    if(d) d.scrollIntoView({block:"start"});
+  };
+  irAncla();
+  window.addEventListener("load", irAncla);
+  window.irAnclaInicial = irAncla;   // la llama pageReady de MathJax
 }
 </script>
 </body>

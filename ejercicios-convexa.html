@@ -240,6 +240,13 @@ button.term{
    enlace. Un enlace muerto es peor, porque parece que funciona. */
 .xref.muerta{color:var(--muted); text-decoration:none}
 
+/* Un \href o una macro de enlace (\notas): va a OTRA pagina, en pestaña
+   nueva. La flechita lo distingue de un \ref, que se queda en esta. */
+a.ext{text-decoration:underline; text-decoration-thickness:1px;
+  text-underline-offset:2px}
+a.ext::after{content:"\2197"; font-size:.75em; margin-left:.1em;
+  vertical-align:super; line-height:0}
+
 .display{overflow-x:auto; overflow-y:hidden; margin:1.1em 0; padding:.15em 0}
 
 /* Tablas de \begin{tabular}, con filetes a la manera de booktabs. El
@@ -611,7 +618,7 @@ window.MathJax = {
     inlineMath: [['$','$']],
     displayMath: [['\\[','\\]'], ['$$','$$']],
     processEnvironments: true,
-    macros: {"aff": "\\operatorname{aff}", "conv": "\\operatorname{conv}", "rint": "\\operatorname{ri}", "cl": "\\operatorname{cl}", "tr": "\\operatorname{tr}", "cono": "\\operatorname{cone}", "gene": "\\operatorname{gen}", "Sym": ["S^{#1}", 1], "PSD": ["S^{#1}_{+}", 1], "Qcono": ["\\mathcal{Q}^{#1}", 1], "trans": "^{\\mathsf{T}}", "Dif": "\\mathrm{D}", "dird": ["\\Dif_{#1}#2", 2]}
+    macros: {"aff": "\\operatorname{aff}", "conv": "\\operatorname{conv}", "rint": "\\operatorname{ri}", "cl": "\\operatorname{cl}", "tr": "\\operatorname{tr}", "cono": "\\operatorname{cone}", "gene": "\\operatorname{gen}", "Sym": ["S^{#1}", 1], "PSD": ["S^{#1}_{+}", 1], "Qcono": ["\\mathcal{Q}^{#1}", 1], "trans": "^{\\mathsf{T}}", "Dif": "\\mathrm{D}", "dird": ["\\Dif_{#1}#2", 2], "Lag": "\\mathcal{L}"}
   },
   options: {skipHtmlTags:['script','noscript','style','textarea','pre','code']},
   startup: {
@@ -626,6 +633,7 @@ window.MathJax = {
     pageReady(){
       return MathJax.startup.defaultPageReady().then(() => {
         if(window.reconstruyeIndice) window.reconstruyeIndice();
+        if(window.irAnclaInicial) window.irAnclaInicial();
       });
     }
   }
@@ -5042,10 +5050,1473 @@ $f^{*}(-A\trans\widehat y)$ nulo justamente por la factibilidad de <em>b)</em>.
 $\therefore\mathcal{G}\geq0$ siempre, y $\mathcal{G}(x,\widehat y)=0$ si y solo
 si $x$ es óptimo primal y $\widehat y$ óptimo dual: la cota no solo es
 computable, sino ajustada.  □</p></div>
-<h3 id="ejercicios-convexa-x13">Los ejemplos de las notas que hacen falta aquí</h3>
+<h4 id="ejercicios-convexa-x13">Tarea 12</h4>
+<div class="stmt ejercicio" id="ej:t12-1"><div class="head">Ejercicio 1</div><div class="body"><p>Sean $u, a \in \mathbb{R}^{n}, a \neq 0$ y $b \in \mathbb{R}$. Considere</p>
+<div class="display">\[
+  \min _{x} \frac{1}{2}\|x-u\|_{2}^{2} \quad \text { sujeto a } \quad\langle a, x\rangle \leq b \text {. }
+\]</div>
+<ol class="lista"><li><p>Calcule el Lagrangiano y la función dual de manera explícita.</p></li><li><p>Resuelva el problema dual e identifique cuándo la desigualdad es activa.</p></li><li><p>Obtenga el minimizador primal a partir de las condiciones KKT e
+    interprete la solución como una proyección euclidiana sobre un semiespacio.</p></li><li><p>Suponga que $a$ y $u$ son fijos y $b$ es un parámetro. Determine la
+    derivada del valor óptimo respecto de $b$ en las regiones donde exista y
+    relaciónela con el multiplicador óptimo.</p></li></ol></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p102" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p102"><p>Denotemos $\delta=\langle a,u\rangle-b$ y $\delta_{+}=\max\{\delta,0\}$.</p>
+<p><em>a)</em> Con $\lambda\geq0$
+(<a class="ext" href="convexa.html#clase-c18:def-lagrangiano" target="_blank" rel="noopener">Lagrangiano y problema dual</a>),</p>
+<div class="display">\[
+  \Lag(x,\lambda)=\tfrac12\lVert x-u\rVert^{2}+\lambda\bigl(\langle a,x\rangle-b\bigr).
+\]</div>
+<p>Es una cuadrática estrictamente convexa en $x$ con
+$\nabla_{x}\Lag=x-u+\lambda a=0\iff x(\lambda)=u-\lambda a$. Sustituyendo,</p>
+<div class="display">\[
+  q(\lambda)=\tfrac12\lambda^{2}\lVert a\rVert^{2}
+   +\lambda\bigl(\langle a,u\rangle-\lambda\lVert a\rVert^{2}-b\bigr)
+  =-\tfrac12\lVert a\rVert^{2}\lambda^{2}+\delta\lambda .
+\]</div>
+<p><em>b)</em> $q$ es una parábola cóncava con vértice en $\delta/\lVert a\rVert^{2}$
+$\Rightarrow$</p>
+<div class="display">\[
+  \lambda^{\star}=\operatorname*{argmax}_{\lambda\geq0}q(\lambda)=\frac{\delta_{+}}{\lVert a\rVert^{2}},
+  \qquad
+  d^{\star}=q(\lambda^{\star})=\frac{\delta_{+}^{2}}{2\lVert a\rVert^{2}} .
+\]</div>
+<p>Como $a\neq0$, $x=-ta$ con $t$ grande cumple $\langle a,x\rangle&lt;b$: hay
+<a class="ext" href="convexa.html#clase-c18:def-slater" target="_blank" rel="noopener">Slater</a>, y por
+<a class="ext" href="convexa.html#clase-c18:teo-fuerte" target="_blank" rel="noopener">dualidad fuerte</a> $p^{\star}=d^{\star}$. Por
+<a class="ext" href="convexa.html#clase-c18:teo-kkt-nec" target="_blank" rel="noopener">KKT</a> y la holgura complementaria,
+$\lambda^{\star}&gt;0\Rightarrow\langle a,x^{\star}\rangle=b$. Así:</p>
+<ul class="lista"><li><p>$\langle a,u\rangle&gt;b\Rightarrow\lambda^{\star}&gt;0$ y la desigualdad es activa;</p></li><li><p>$\langle a,u\rangle&lt;b\Rightarrow\lambda^{\star}=0$, $x^{\star}=u$ e inactiva;</p></li><li><p>$\langle a,u\rangle=b\Rightarrow\lambda^{\star}=0$ y activa, porque $x^{\star}=u$.</p></li></ul>
+<p><em>c)</em> Las <a class="ext" href="convexa.html#clase-c18:def-kkt" target="_blank" rel="noopener">condiciones KKT</a> son</p>
+<div class="display">\[
+  x^{\star}-u+\lambda^{\star}a=0,\qquad\lambda^{\star}\geq0,\qquad
+  \langle a,x^{\star}\rangle\leq b,\qquad\lambda^{\star}\bigl(\langle a,x^{\star}\rangle-b\bigr)=0 .
+\]</div>
+<p>Si $\lambda^{\star}=0\Rightarrow x^{\star}=u$, que es factible si y solo si
+$\delta\leq0$. Si $\lambda^{\star}&gt;0\Rightarrow\langle a,u-\lambda^{\star}a\rangle=b
+\Rightarrow\lambda^{\star}=\delta/\lVert a\rVert^{2}$, que es positivo si y solo
+si $\delta&gt;0$. En los dos casos</p>
+<div class="display">\[
+  x^{\star}=u-\frac{\bigl(\langle a,u\rangle-b\bigr)_{+}}{\lVert a\rVert^{2}}\,a ,
+\]</div>
+<p>y por <a class="ext" href="convexa.html#clase-c18:teo-kkt-suf" target="_blank" rel="noopener">suficiencia de KKT</a> es el minimizador. Como el
+problema es $\min_{x\in H}\frac12\lVert x-u\rVert^{2}$ con
+$H=\{x:\langle a,x\rangle\leq b\}$, $x^{\star}=\operatorname{proj}_{H}(u)$: si
+$u\in H$ no se mueve, y si no, se baja por la normal $a$ hasta el hiperplano
+$\{\langle a,x\rangle=b\}$, que es la
+<a class="ext" href="convexa.html#clase-c5:ej-proyecciones" target="_blank" rel="noopener">proyección sobre el hiperplano</a>.  □</p>
+<p><em>d)</em> Por b), $p(b)=\dfrac{(\langle a,u\rangle-b)_{+}^{2}}{2\lVert a\rVert^{2}}$.</p>
+<ul class="lista"><li><p>$b&lt;\langle a,u\rangle$: $p&#x27;(b)=-\dfrac{\langle a,u\rangle-b}{\lVert a\rVert^{2}}=-\lambda^{\star}(b)$.</p></li><li><p>$b&gt;\langle a,u\rangle$: $p\equiv0\Rightarrow p&#x27;(b)=0=-\lambda^{\star}(b)$.</p></li><li><p>$b=\langle a,u\rangle$: $t\mapsto t_{+}^{2}$ es $C^{1}$ con derivada
+    $2t_{+}$, que vale $0$ en $t=0$ $\Rightarrow p&#x27;(b)=0=-\lambda^{\star}(b)$.</p></li></ul>
+<p>$\Rightarrow p$ es derivable en todo $\mathbb{R}$, decreciente, y
+$p&#x27;(b)=-\lambda^{\star}(b)$. Es la
+<a class="ext" href="convexa.html#clase-c18:cor-sensibilidad" target="_blank" rel="noopener">sensibilidad</a>: con
+$\varphi(w)=p(b+w)$ la función de valor de la restricción perturbada
+$\langle a,x\rangle-b\leq w$, $\varphi&#x27;(0)=-\lambda^{\star}$. Relajar $b$ en
+$\varepsilon$ baja el valor óptimo en $\lambda^{\star}\varepsilon$ a primer
+orden.  □</p></div>
+<div class="stmt ejercicio" id="ej:t12-2"><div class="head">Ejercicio 2</div><div class="body"><p>Considere</p>
+<div class="display">\[
+  \begin{aligned}
+  \min &amp; \ 5 x_{1}+5 x_{2} \\
+  \text { sujeto a } &amp; \ x_{1}+x_{2} \geq 2 \\
+  &amp; \ 2 x_{1}-x_{2} \geq 0, \\
+  &amp; \ x_{1}, x_{2} \geq 0 .
+  \end{aligned}
+\]</div>
+<ol class="lista"><li><p>Formule el problema dual y encuentre todos los puntos óptimos primales
+    y duales.</p></li><li><p>Para cada restricción primal y para cada variable no negativa, escriba
+    la correspondiente condición de holgura complementaria.</p></li><li><p>Determine para qué pares de soluciones óptimas se satisface
+    complementariedad estricta: en cada par variable-holgura complementarias,
+    exactamente uno de los dos valores es positivo.</p></li><li><p>Dibuje la región factible y el conjunto de soluciones óptimas.</p></li></ol></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p103" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p103"><p><em>a)</em> Con holguras $s_{1},s_{2}\geq0$ queda en la
+<a class="ext" href="convexa.html#clase-c18:def-pl" target="_blank" rel="noopener">forma estándar</a>: $\min c\trans\tilde x$ sujeto a
+$\tilde A\tilde x=(2,0)$, $\tilde x=(x_{1},x_{2},s_{1},s_{2})\geq0$, con</p>
+<div class="display">\[
+  \tilde A=\begin{pmatrix}1&amp;1&amp;-1&amp;0\\2&amp;-1&amp;0&amp;-1\end{pmatrix},\qquad c=(5,5,0,0).
+\]</div>
+<p>El dual $\max\,(2,0)\trans y$ sujeto a $\tilde A\trans y\leq c$ es</p>
+<div class="display">\[
+  \max\ 2y_{1}\quad\text{sujeto a}\quad y_{1}+2y_{2}\leq5,\quad y_{1}-y_{2}\leq5,\quad y_{1},y_{2}\geq0 .
+\]</div>
+<p><strong>Primal.</strong> Si $x$ es factible, $5x_{1}+5x_{2}\geq5\cdot2=10$, con igualdad
+si y solo si $x_{1}+x_{2}=2$. Sobre esa recta, $x=(t,2-t)$ y las demás
+restricciones son $2t\geq2-t\iff t\geq\frac23$ y $2-t\geq0\iff t\leq2$
+$\Rightarrow p^{\star}=10$ y</p>
+<div class="display">\[
+  X^{\star}=\bigl\{(t,2-t):\tfrac23\leq t\leq2\bigr\},
+\]</div>
+<p>el segmento de $(\frac23,\frac43)$ a $(2,0)$.</p>
+<p><strong>Dual.</strong> $y_{2}\geq0\Rightarrow y_{1}\leq5-2y_{2}\leq5\Rightarrow2y_{1}\leq10$,
+con igualdad si y solo si $y_{1}=5$ e $y_{2}=0$, que es factible
+$\Rightarrow d^{\star}=10$ e $Y^{\star}=\{(5,0)\}$. Coinciden, como dice la
+<a class="ext" href="convexa.html#clase-c18:teo-pl" target="_blank" rel="noopener">dualidad fuerte en programación lineal</a>.</p>
+<p><em>b)</em> Por la <a class="ext" href="convexa.html#clase-c18:obs-complementariedad-pl" target="_blank" rel="noopener">holgura complementaria</a>,
+$\tilde x_{i}(c-\tilde A\trans y)_{i}=0$ para cada $i$:</p>
+<div class="display">\[
+  \begin{aligned}
+  x_{1}\,(5-y_{1}-2y_{2})&amp;=0, &amp; x_{2}\,(5-y_{1}+y_{2})&amp;=0,\\
+  y_{1}\,(x_{1}+x_{2}-2)&amp;=0, &amp; y_{2}\,(2x_{1}-x_{2})&amp;=0,
+  \end{aligned}
+\]</div>
+<p>las dos primeras por las variables $x_{1},x_{2}\geq0$ y las dos últimas por las
+restricciones primales, cuyas holguras son $s_{1},s_{2}$.</p>
+<p><em>c)</em> En $x=(t,2-t)\in X^{\star}$ e $y^{\star}=(5,0)$ los cuatro pares
+son</p>
+<div class="display">\[
+  \bigl(x_{1},\,5-y_{1}-2y_{2}\bigr)=(t,0),\quad
+  \bigl(x_{2},\,5-y_{1}+y_{2}\bigr)=(2-t,0),\quad
+  \bigl(y_{1},\,x_{1}+x_{2}-2\bigr)=(5,0),\quad
+  \bigl(y_{2},\,2x_{1}-x_{2}\bigr)=(0,3t-2).
+\]</div>
+<p>El primero y el tercero siempre tienen exactamente un positivo. El segundo pide
+$t&lt;2$ y el cuarto $t&gt;\frac23$ $\Rightarrow$ la complementariedad estricta vale
+exactamente para los pares $\bigl((t,2-t),(5,0)\bigr)$ con $\frac23&lt;t&lt;2$: los
+puntos del interior relativo del segmento óptimo. En los extremos falla: en
+$(2,0)$ se anulan $x_{2}$ y su holgura dual; en $(\frac23,\frac43)$, $y_{2}$ y
+$2x_{1}-x_{2}$.</p>
+<p><em>d)</em> La región es
+$\{x\geq0:\ x_{1}+x_{2}\geq2,\ x_{2}\leq2x_{1}\}$, no acotada, con vértices
+$(\frac23,\frac43)$ y $(2,0)$ y dos rayos: desde $(\frac23,\frac43)$ por la recta
+$x_{2}=2x_{1}$ en la dirección $(1,2)$, y desde $(2,0)$ por el eje $x_{1}$. Las
+curvas de nivel $x_{1}+x_{2}=\text{cte}$ son paralelas a la arista entre los dos
+vértices, y por eso el óptimo es toda la arista.</p>
+<div class="centro"><!-- entorno omitido: tikzpicture --></div>
+<p>Con $v_{1}=(\frac23,\frac43)$ y $v_{2}=(2,0)$. En trazo grueso, $X^{\star}$; a
+trazos, una curva de nivel mayor, $x_{1}+x_{2}=3$.  □</p></div>
+<div class="stmt ejercicio" id="ej:t12-3"><div class="head">Ejercicio 3</div><div class="body"><p>Sean $A \in \mathbb{R}^{m \times n}$ y $b \in \mathbb{R}^{m}$.</p>
+<ol class="lista"><li><p>Considere el problema de factibilidad $A x=b, x \geq 0$ como un
+    programa lineal con objetivo idénticamente cero. Escriba su dual.</p></li><li><p>Suponga que el sistema primal es infactible. Como el dual es factible,
+    use dualidad fuerte para demostrar que el dual es no acotado y deduzca que
+    existe $y$ con $A^{\top} y \geq 0$ y $b^{\top} y&lt;0$.</p></li><li><p>Compruebe directamente que el certificado anterior excluye la
+    existencia de $x \geq 0$ con $A x=b$. Concluya el lema de Farkas.</p></li></ol></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p104" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p104"><p><em>a)</em> Con $c=0$ en el <a class="ext" href="convexa.html#clase-c18:def-pl" target="_blank" rel="noopener">programa lineal y su dual</a>:</p>
+<div class="display">\[
+  \text{(P)}\quad\min\ 0\trans x\ \text{ s.a. }\ Ax=b,\ x\geq0,
+  \qquad
+  \text{(D)}\quad\max\ b\trans y\ \text{ s.a. }\ A\trans y\leq0 .
+\]</div>
+<p><em>b)</em> $y=0$ es factible para (D) $\Rightarrow d^{\star}\geq0$. Suponga en
+busca de contradicción que $d^{\star}&lt;\infty$. Con $y=y^{+}-y^{-}$ y una holgura
+$s$, (D) es el programa en forma estándar</p>
+<div class="display">\[
+  -d^{\star}=\min\ (-b)\trans y^{+}+b\trans y^{-}\quad\text{s.a.}\quad
+  A\trans y^{+}-A\trans y^{-}+s=0,\quad y^{+},y^{-},s\geq0,
+\]</div>
+<p>de valor finito. Por la <a class="ext" href="convexa.html#clase-c18:teo-pl" target="_blank" rel="noopener">dualidad fuerte en programación
+lineal</a> su dual tiene un máximo, en particular es factible. Ese dual es
+$\max 0\trans w$ sujeto a</p>
+<div class="display">\[
+  Aw\leq-b,\qquad -Aw\leq b,\qquad w\leq0
+  \ \Longrightarrow\ x:=-w\geq0,\ Ax=b .
+\]</div>
+<p>Contradicción, pues (P) es infactible. $\therefore d^{\star}=+\infty$, y existe
+$\bar y$ con $A\trans\bar y\leq0$ y $b\trans\bar y&gt;0$ $\Rightarrow y=-\bar y$
+cumple $A\trans y\geq0$ y $b\trans y&lt;0$.  □</p>
+<p><em>c)</em> Si además hubiera $x\geq0$ con $Ax=b$:</p>
+<div class="display">\[
+  0&gt;b\trans y=(Ax)\trans y=x\trans(A\trans y)\geq0,
+\]</div>
+<p>porque $x\geq0$ y $A\trans y\geq0$. Contradicción. Juntando b) y c),
+exactamente una de las dos es cierta: existe $x\geq0$ con $Ax=b$, o existe $y$
+con $A\trans y\geq0$ y $b\trans y&lt;0$. Es el
+<a class="ext" href="convexa.html#clase-c18:teo-farkas" target="_blank" rel="noopener">lema de Farkas</a>.  □</p></div>
+<div class="stmt ejercicio" id="ej:t12-4"><div class="head">Ejercicio 4</div><div class="body"><p>Sean $A \in \mathbb{R}^{m \times n}, b \in \mathbb{R}^{m}, \lambda&gt;0$ y
+$R \geq 0$. Considere las formulaciones penalizada y restringida</p>
+<div class="display">\[
+  \begin{array}{ll}
+  \left(P_{\lambda}\right) &amp; p_{\lambda}:=\min_{x \in \mathbb{R}^{n}}\left\{\frac{1}{2}\|A x-b\|_{2}^{2}+\lambda\|x\|_{1}\right\}, \\
+  \left(P_{R}\right) &amp; p_{R}:=\min _{\|x\|_{1} \leq R} \frac{1}{2}\|A x-b\|_{2}^{2} .
+  \end{array}
+\]</div>
+<p>Suponga que $\left(P_{\lambda}\right)$ alcanza su mínimo.</p>
+<ol class="lista"><li><p>Pruebe que todos los minimizadores de $(P_{\lambda})$ tienen el mismo
+    vector de residuos $A x-b$ y la misma norma $\|x\|_{1}$. Denote esta
+    última por $R_{\lambda}$.</p></li><li><p>Demuestre que, al elegir $R=R_{\lambda}$, ambos problemas tienen
+    exactamente el mismo conjunto de minimizadores y que
+    $p_{R}=p_{\lambda}-\lambda R$.</p></li><li><p>En clase se obtuvo el dual de Fenchel del problema penalizado:</p>
+<div class="display">\[
+      \left(D_{\lambda}\right)\quad\max_{\left\|A^{\top} y\right\|_{\infty} \leq \lambda}\left\{-\frac{1}{2}\|y\|_{2}^{2}-\langle b, y\rangle\right\} .
+    \]</div>
+<p>Introduciendo la variable $r=A x-b$, muestre que el dual Lagrangiano de
+    $\left(P_{R}\right)$, la conjugada de $\lambda\|x\|_{1}$, puede escribirse
+    como</p>
+<div class="display">\[
+      \left(D_{R}\right) \quad \max_{y \in \mathbb{R}^{m}}\left\{-\frac{1}{2}\|y\|_{2}^{2}-\langle b, y\rangle-R\left\|A^{\top} y\right\|_{\infty}\right\} .
+    \]</div>
+<p>Compare los papeles que desempeñan las normas $\ell_{1}$ y $\ell_{\infty}$
+    en ambos pares primal-dual.</p></li><li><p>Considere la relajación lagrangiana de la restricción
+    $\|x\|_{1} \leq R$ en $\left(P_{R}\right)$. Escriba su función dual en
+    términos de los valores $p_{\mu}$ del problema penalizado con parámetro
+    $\mu \geq 0$. Cuando $R=R_{\lambda}$, pruebe directamente que $\lambda$ es
+    un multiplicador óptimo de dicha restricción. ¿Es necesariamente único?</p></li><li><p>Construya un ejemplo en dimensión uno que muestre por qué la
+    correspondencia entre radios $R$ y parámetros $\lambda$ no tiene que ser
+    unívoca.</p></li></ol></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p105" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p105"><p>Denotemos $h(x)=\frac12\lVert Ax-b\rVert^{2}$ y $f=h+\lambda\lVert\cdot\rVert_{1}$.</p>
+<p><em>a)</em> Sean $x_{1},x_{2}$ minimizadores, $r_{j}=Ax_{j}-b$ y
+$\bar x=\frac12(x_{1}+x_{2})$, con residuo $\frac12(r_{1}+r_{2})$. Por la
+identidad del paralelogramo,
+$\frac12\lVert\frac{r_{1}+r_{2}}2\rVert^{2}
+=\frac14\lVert r_{1}\rVert^{2}+\frac14\lVert r_{2}\rVert^{2}-\frac18\lVert r_{1}-r_{2}\rVert^{2}$,
+y con la convexidad de $\lVert\cdot\rVert_{1}$,</p>
+<div class="display">\[
+  p_{\lambda}\leq f(\bar x)\leq\tfrac12f(x_{1})+\tfrac12f(x_{2})-\tfrac18\lVert r_{1}-r_{2}\rVert^{2}
+  =p_{\lambda}-\tfrac18\lVert r_{1}-r_{2}\rVert^{2}
+\]</div>
+<p>$\Rightarrow r_{1}=r_{2}$. Pero entonces
+$\lambda\lVert x_{j}\rVert_{1}=p_{\lambda}-\frac12\lVert r_{1}\rVert^{2}$ no
+depende de $j$.  □</p>
+<p><em>b)</em> Sea $R=R_{\lambda}$ y $\bar x$ un minimizador de $(P_{\lambda})$. Si
+$\lVert x\rVert_{1}\leq R$,</p>
+<div class="display">\[
+  h(x)\geq p_{\lambda}-\lambda\lVert x\rVert_{1}\geq p_{\lambda}-\lambda R=h(\bar x),
+\]</div>
+<p>y $\lVert\bar x\rVert_{1}=R$ $\Rightarrow\bar x$ resuelve $(P_{R})$ y
+$p_{R}=h(\bar x)=p_{\lambda}-\lambda R$. Recíprocamente, si $x$ resuelve
+$(P_{R})$,
+$f(x)=p_{R}+\lambda\lVert x\rVert_{1}\leq p_{R}+\lambda R=p_{\lambda}$
+$\Rightarrow x$ resuelve $(P_{\lambda})$.  □</p>
+<p><em>c)</em> $(P_{R})$ es $\min_{x,r}\frac12\lVert r\rVert^{2}+\delta_{RB_{1}}(x)$
+sujeto a $Ax-b-r=0$, con $B_{1}$ la bola unidad de $\lVert\cdot\rVert_{1}$
+(<a class="ext" href="convexa.html#clase-c18:obs-conjunto" target="_blank" rel="noopener">la restricción va en el objetivo</a>). Con
+multiplicador $y$,</p>
+<div class="display">\[
+  q(y)=\inf_{r}\Bigl\{\tfrac12\lVert r\rVert^{2}-\langle y,r\rangle\Bigr\}
+   +\inf_{\lVert x\rVert_{1}\leq R}\langle A\trans y,x\rangle-\langle b,y\rangle .
+\]</div>
+<p>El primer ínfimo se alcanza en $r=y$ y vale $-\frac12\lVert y\rVert^{2}$. El
+segundo es $-\sigma_{RB_{1}}(-A\trans y)=-R\lVert A\trans y\rVert_{\infty}$, porque
+la <a class="ext" href="convexa.html#clase-c11:ej-indicadora" target="_blank" rel="noopener">conjugada de la indicadora</a> es la función de
+soporte y $\sup_{\lVert x\rVert_{1}\leq R}\langle v,x\rangle=R\lVert v\rVert_{\infty}$
+(se alcanza en $\pm Re_{i}$ con $\lvert v_{i}\rvert$ máximo). $\therefore$</p>
+<div class="display">\[
+  q(y)=-\tfrac12\lVert y\rVert^{2}-\langle b,y\rangle-R\lVert A\trans y\rVert_{\infty} .
+\]</div>
+<p>Con el mismo cambio en $(P_{\lambda})$, el segundo ínfimo es
+$\inf_{x}\lambda\lVert x\rVert_{1}+\langle A\trans y,x\rangle
+=-(\lambda\lVert\cdot\rVert_{1})^{*}(-A\trans y)=-\delta_{\{\lVert A\trans y\rVert_{\infty}\leq\lambda\}}$
+(<a class="ext" href="convexa.html#clase-c19:ej-tv" target="_blank" rel="noopener">la conjugada de $\lambda\lVert\cdot\rVert_{1}$</a>), y sale
+$(D_{\lambda})$. Comparando:</p>
+<div class="display">\[
+  \begin{array}{lll}
+  &amp; \text{primal} &amp; \text{dual}\\
+  (P_{\lambda}),(D_{\lambda}) &amp; \lambda\lVert x\rVert_{1}\ \text{penalización} &amp; \lVert A\trans y\rVert_{\infty}\leq\lambda\ \text{restricción}\\
+  (P_{R}),(D_{R}) &amp; \lVert x\rVert_{1}\leq R\ \text{restricción} &amp; R\lVert A\trans y\rVert_{\infty}\ \text{penalización}
+  \end{array}
+\]</div>
+<p>La conjugación intercambia norma e indicadora de la bola dual, así que una
+penalización $\ell_{1}$ se vuelve una restricción $\ell_{\infty}$ y una
+restricción $\ell_{1}$ se vuelve una penalización $\ell_{\infty}$. El parámetro
+$\lambda$ es un radio en el dual y $R$ es un peso.  □</p>
+<p><em>d)</em> Con multiplicador $\mu\geq0$ para $\lVert x\rVert_{1}-R\leq0$,</p>
+<div class="display">\[
+  q(\mu)=\inf_{x}\Bigl\{h(x)+\mu\bigl(\lVert x\rVert_{1}-R\bigr)\Bigr\}=p_{\mu}-\mu R,
+\]</div>
+<p>con $p_{0}=\min h$. El dual es $\sup_{\mu\geq0}\{p_{\mu}-\mu R\}$. Si $R=R_{\lambda}$,
+por b) $q(\lambda)=p_{\lambda}-\lambda R=p_{R}$, y por
+<a class="ext" href="convexa.html#clase-c18:teo-debil" target="_blank" rel="noopener">dualidad débil</a> $q(\mu)\leq p_{R}$ para todo $\mu\geq0$
+$\Rightarrow\lambda$ maximiza el dual sin brecha: es un multiplicador óptimo.
+Equivalentemente, un minimizador $\bar x$ de $(P_{\lambda})$ cumple KKT con
+$\lambda$: minimiza $\Lag(\cdot,\lambda)$, es factible y
+$\lambda(\lVert\bar x\rVert_{1}-R)=0$
+(<a class="ext" href="convexa.html#clase-c18:teo-silla" target="_blank" rel="noopener">puntos de silla, KKT y dualidad fuerte</a>).</p>
+<p>No es necesariamente único. Si $\lambda\geq\lVert A\trans b\rVert_{\infty}$,
+entonces $0\in A\trans(A0-b)+\lambda\,\partial\lVert\cdot\rVert_{1}(0)$, así que
+$\bar x=0$ y $R_{\lambda}=0$; y todo $\mu\geq\lVert A\trans b\rVert_{\infty}$ da
+$q(\mu)=p_{\mu}-\mu\cdot0=h(0)=p_{R}$, porque $0$ también minimiza
+$(P_{\mu})$ y con $R=0$ el único factible es $0$: todos son multiplicadores
+óptimos. El
+conjunto de multiplicadores es $-\partial\varphi(0)$, con $\varphi(w)$ el valor
+del problema con radio $R+w$ (<a class="ext" href="convexa.html#clase-c18:cor-subdif-valor" target="_blank" rel="noopener">el subdiferencial de
+la función de valor</a>), y es un punto solo donde $\varphi$ es derivable.  □</p>
+<p><em>e)</em> $n=m=1$, $A=1$, $b=1$: $(P_{\lambda})$ es
+$\min\frac12(x-1)^{2}+\lambda\lvert x\rvert$, cuya solución es el
+<a class="ext" href="convexa.html#clase-c17:ej-umbral" target="_blank" rel="noopener">umbral suave</a> $x_{\lambda}=(1-\lambda)_{+}$
+$\Rightarrow R_{\lambda}=(1-\lambda)_{+}$. Y $(P_{R})$ tiene solución
+$x=\min\{R,1\}$.</p>
+<ul class="lista"><li><p>Todo $\lambda\geq1$ da el mismo radio $R_{\lambda}=0$: la
+    correspondencia $\lambda\mapsto R_{\lambda}$ no es inyectiva.</p></li><li><p>Ningún $\lambda&gt;0$ da un radio $R\geq1$: para $R\geq1$ la restricción
+    está inactiva, $(P_{R})$ resuelve mínimos cuadrados con $x=1$, y su único
+    multiplicador es $\mu=0$.</p></li><li><p>Solo en $0&lt;R&lt;1$ es biyectiva, con $\lambda=1-R$.</p></li></ul>
+<p>□</p></div>
+<div class="stmt ejercicio" id="ej:t12-5"><div class="head">Ejercicio 5$^{*}$</div><div class="body"><p>Sean $c \in \mathbb{R}^{n}$ y $b \in \mathbb{R}^{m}$. Para cada
+$i=1, \ldots, m$, el vector de coeficientes de una restricción puede variar en
+el poliedro no vacío</p>
+<div class="display">\[
+  P_{i}:=\left\{a \in \mathbb{R}^{n}: C_{i} a \leq d_{i}\right\}, \quad C_{i} \in \mathbb{R}^{k_{i} \times n}, \quad d_{i} \in \mathbb{R}^{k_{i}} .
+\]</div>
+<p>Considere el problema robusto</p>
+<div class="display">\[
+  \min _{x \in \mathbb{R}^{n}} c^{\top} x \quad \text { sujeto a } \quad \sup _{a \in P_{i}} a^{\top} x \leq b_{i}, \quad i=1, \ldots, m .
+\]</div>
+<ol class="lista"><li><p>Para un $x$ fijo y cada $i$, formule como programa lineal el cálculo
+    de $\sup _{a \in P_{i}} a^{\top} x$. Obtenga su dual, indicando qué
+    variables son libres y cuáles tienen restricción de signo.</p></li><li><p>Aplique la dualidad fuerte de programación lineal para justificar, aun
+    cuando $P_{i}$ sea no acotado, la equivalencia entre la desigualdad robusta
+    y la existencia de un vector $z_{i} \geq 0$ tal que</p>
+<div class="display">\[
+      C_{i}^{\top} z_{i}=x, \quad d_{i}^{\top} z_{i} \leq b_{i} .
+    \]</div>
+<p>Explique qué sucede cuando el supremo de la función lineal sobre $P_{i}$ es
+    $+\infty$.</p></li><li><p>Deduzca un programa lineal con variables
+    $\left(x, z_{1}, \ldots, z_{m}\right)$ que tenga exactamente los mismos
+    valores factibles de $x$ y el mismo valor óptimo que el problema robusto.
+    Indique sus restricciones explícitamente.</p></li><li><p>Para $n=m=1$, tome $C_{1}=(1,-1)^{\top}, d_{1}=(2,1)^{\top}$ (de modo
+    que $P_{1}=[-1,2]$ ). Escriba la desigualdad robusta con $b_{1}=1$ como dos
+    desigualdades lineales en $x$; compruebe que la formulación del apartado
+    (c) conduce a las mismas restricciones.</p></li></ol></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p106" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p106"><p><em>a)</em> Para $x$ fijo, la variable es $a$:</p>
+<div class="display">\[
+  \text{(S}_{i}\text{)}\quad\sup_{a\in\mathbb{R}^{n}}\ x\trans a\quad\text{s.a.}\quad C_{i}a\leq d_{i},
+  \qquad
+  \text{(Z}_{i}\text{)}\quad\min_{z\in\mathbb{R}^{k_{i}}}\ d_{i}\trans z\quad\text{s.a.}\quad C_{i}\trans z=x,\ z\geq0 .
+\]</div>
+<p>En efecto, con $z\geq0$ y $\Lag(a,z)=x\trans a-z\trans(C_{i}a-d_{i})$,
+$\sup_{a}\Lag=d_{i}\trans z$ si $C_{i}\trans z=x$ y $+\infty$ si no. Las $a$
+son libres y por eso el dual tiene la <em>igualdad</em> $C_{i}\trans z=x$; las
+desigualdades $C_{i}a\leq d_{i}$ dan el <em>signo</em> $z\geq0$. Además
+(Z$_{i}$) es exactamente el primal de la <a class="ext" href="convexa.html#clase-c18:def-pl" target="_blank" rel="noopener">definición</a>, con
+$(A,b,c)=(C_{i}\trans,x,d_{i})$, y (S$_{i}$) es su dual.</p>
+<p><em>b)</em> ($\Leftarrow$) Si $z_{i}\geq0$, $C_{i}\trans z_{i}=x$ y
+$d_{i}\trans z_{i}\leq b_{i}$, para todo $a\in P_{i}$</p>
+<div class="display">\[
+  a\trans x=a\trans C_{i}\trans z_{i}=(C_{i}a)\trans z_{i}\leq d_{i}\trans z_{i}\leq b_{i}.
+\]</div>
+<p>($\Rightarrow$) Sea $\sup_{P_{i}}a\trans x\leq b_{i}$. Primero (Z$_{i}$) es
+factible: si no, por el <a class="ext" href="convexa.html#clase-c18:teo-farkas" target="_blank" rel="noopener">lema de Farkas</a> hay $w$ con
+$C_{i}w\geq0$ y $x\trans w&lt;0$, y para $a_{0}\in P_{i}$ la semirrecta
+$a_{0}-tw$, $t\geq0$, está en $P_{i}$ con
+$(a_{0}-tw)\trans x\to+\infty$. Contradicción. Pero entonces el valor de
+(Z$_{i}$) cumple $+\infty&gt;p_{Z}\geq\sup_{P_{i}}a\trans x&gt;-\infty$ (por la
+cuenta de ($\Leftarrow$) y $P_{i}\neq\varnothing$), y por la
+<a class="ext" href="convexa.html#clase-c18:teo-pl" target="_blank" rel="noopener">dualidad fuerte en programación lineal</a> hay un mínimo
+$z_{i}$ con</p>
+<div class="display">\[
+  d_{i}\trans z_{i}=\sup_{a\in P_{i}}a\trans x\leq b_{i}.
+\]</div>
+<p>No se usó que $P_{i}$ sea acotado. Si $\sup_{P_{i}}a\trans x=+\infty$, la
+desigualdad robusta falla y (Z$_{i}$) es infactible, porque cualquier $z$
+factible acotaría el supremo por $d_{i}\trans z$: los dos lados de la
+equivalencia son falsos a la vez.  □</p>
+<p><em>c)</em></p>
+<div class="display">\[
+  \min_{x,z_{1},\dots,z_{m}}\ c\trans x\quad\text{s.a.}\quad
+  C_{i}\trans z_{i}=x,\quad d_{i}\trans z_{i}\leq b_{i},\quad z_{i}\geq0,\qquad i=1,\dots,m .
+\]</div>
+<p>Por b), $x$ es factible para el robusto si y solo si existen $z_{1},\dots,z_{m}$
+con $(x,z_{1},\dots,z_{m})$ factible aquí; el objetivo solo depende de $x$
+$\Rightarrow$ los mismos $x$ factibles y el mismo valor óptimo. Con
+incertidumbre elipsoidal en vez de poliédrica sale un SOCP
+(<a class="ext" href="convexa.html#clase-c21:ej-robusta" target="_blank" rel="noopener">optimización robusta</a>).  □</p>
+<p><em>d)</em> $\sup_{a\in[-1,2]}ax=\max\{2x,-x\}\leq1\iff2x\leq1\ \text{y}\ -x\leq1
+\iff-1\leq x\leq\frac12$. Con c), $z=(z_{1},z_{2})\geq0$ y</p>
+<div class="display">\[
+  C_{1}\trans z=z_{1}-z_{2}=x,\qquad d_{1}\trans z=2z_{1}+z_{2}\leq1 .
+\]</div>
+<p>Fijado $x$, $\min\{2z_{1}+z_{2}:z_{1}-z_{2}=x,\ z\geq0\}$ vale $2x$ si $x\geq0$
+(en $z=(x,0)$, porque $2z_{1}+z_{2}=2x+3z_{2}$) y $-x$ si $x&lt;0$ (en $z=(0,-x)$,
+porque $2z_{1}+z_{2}=3z_{1}-x$), es decir $\max\{2x,-x\}$. Así existe $z$ si y
+solo si $\max\{2x,-x\}\leq1$: las mismas dos desigualdades $2x\leq1$, $-x\leq1$.
+ □</p></div>
+<h4 id="ejercicios-convexa-x14">Tarea 13</h4>
+<div class="stmt ejercicio" id="ej:t13-1"><div class="head">Ejercicio 1</div><div class="body"><p>Considere</p>
+<div class="display">\[
+  \min _{x \in \mathbb{R}} x \quad \text { sujeto a } \quad x^{2} \leq 0 .
+\]</div>
+<ol class="lista"><li><p>Calcule el valor primal y verifique que Slater no se cumple.</p></li><li><p>Calcule la función dual $q(\lambda)=\inf _{x}\left\{x+\lambda x^{2}\right\}$
+    para $\lambda \geq 0$.</p></li><li><p>Demuestre que no hay brecha dual, pero el supremo del dual no se
+    alcanza.</p></li><li><p>Explique por qué no existen multiplicadores que satisfagan KKT, a pesar
+    de existir un minimizador primal.</p></li><li><p>Compare con el problema</p>
+<div class="display">\[
+      \min _{x \in \mathbb{R}} x^{2} \quad \text { sujeto a } \quad x^{2} \leq 0 .
+    \]</div>
+<p>Compruebe que también falla Slater, pero ahora el dual alcanza su óptimo y
+    existen multiplicadores que satisfacen KKT. Determine todos esos
+    multiplicadores y explique por qué esto no contradice el teorema de Slater.</p></li></ol></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p107" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p107"><p><em>a)</em> $x^{2}\leq0\iff x=0\Rightarrow$ el único factible es $x^{\star}=0$
+y $p^{\star}=0$. <a class="ext" href="convexa.html#clase-c18:def-slater" target="_blank" rel="noopener">Slater</a> pide $\bar x$ con $\bar x^{2}&lt;0$,
+que no existe.</p>
+<p><em>b)</em> Si $\lambda=0$, $q(0)=\inf_{x}x=-\infty$. Si $\lambda&gt;0$,
+$x+\lambda x^{2}$ es una parábola convexa con mínimo en $x=-\frac1{2\lambda}$:</p>
+<div class="display">\[
+  q(\lambda)=-\frac1{2\lambda}+\frac1{4\lambda}=-\frac1{4\lambda}.
+\]</div>
+<p><em>c)</em> $d^{\star}=\sup_{\lambda&gt;0}\bigl(-\frac1{4\lambda}\bigr)=0=p^{\star}$
+(con $\lambda\to\infty$): no hay brecha. Pero $q(\lambda)&lt;0$ para todo
+$\lambda\geq0$ $\Rightarrow$ el supremo no se alcanza.  □</p>
+<p><em>d)</em> Las <a class="ext" href="convexa.html#clase-c18:def-kkt" target="_blank" rel="noopener">condiciones KKT</a> en $x^{\star}=0$ piden
+$\lambda\geq0$ con</p>
+<div class="display">\[
+  0=\tfrac{d}{dx}\bigl(x+\lambda x^{2}\bigr)\big|_{x=0}=1+2\lambda\cdot0=1,
+\]</div>
+<p>imposible. Dicho con <a class="ext" href="convexa.html#clase-c18:teo-silla" target="_blank" rel="noopener">puntos de silla, KKT y dualidad
+fuerte</a>: una terna KKT daría un $\lambda^{\star}$ que alcanza $d^{\star}$, y por
+c) no hay ninguno. La <a class="ext" href="convexa.html#clase-c18:teo-kkt-nec" target="_blank" rel="noopener">necesidad de KKT</a> es justamente lo
+que se pierde sin Slater: el gradiente de la restricción se anula en $x^{\star}$
+y no puede compensar $\nabla F(x^{\star})=1$.  □</p>
+<p><em>e)</em> Otra vez el factible es $\{0\}$, $p^{\star}=0$ y Slater falla. Ahora
+$q(\lambda)=\inf_{x}(1+\lambda)x^{2}=0$ para todo $\lambda\geq0$ $\Rightarrow$
+$d^{\star}=0=p^{\star}$ y lo alcanza <em>todo</em> $\lambda\geq0$. KKT en
+$x^{\star}=0$: estacionariedad $2(1+\lambda)x^{\star}=0$, factibilidad,
+$\lambda\geq0$ y holgura $\lambda(x^{\star})^{2}=0$, que valen para todo
+$\lambda\geq0$ $\Rightarrow$ los multiplicadores son $[0,\infty)$.</p>
+<p>No contradice nada: el teorema de
+<a class="ext" href="convexa.html#clase-c18:teo-kkt-nec" target="_blank" rel="noopener">necesidad de KKT bajo Slater</a> dice
+Slater $\Rightarrow$ existen multiplicadores, y no el recíproco. Aquí existen
+porque $\nabla F(x^{\star})=0$: el objetivo ya es estacionario y no hace falta
+que la restricción lo compense.  □</p></div>
+<div class="stmt ejercicio" id="ej:t13-2"><div class="head">Ejercicio 2</div><div class="body"><p>Para el juego matricial, muestre que</p>
+<div class="display">\[
+  \mathcal{G}(x, y)=\max _{j}\left(A^{\top} x\right)_{j}-\min _{i}(A y)_{i} .
+\]</div>
+<p>Para</p>
+<div class="display">\[
+  A=\left(\begin{array}{cc}
+  1 &amp; -1 \\
+  -1 &amp; 1
+  \end{array}\right),
+\]</div>
+<p>escriba $x=(p, 1-p)$ e $y=(q, 1-q)$, con $p, q \in[0,1]$. Calcule
+$\mathcal{G}(x, y)$ en función de $p$ y $q$, y determine todas las estrategias
+de equilibrio y el valor del juego.</p></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p108" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p108"><p>En el <a class="ext" href="convexa.html#clase-c19:ej-juego" target="_blank" rel="noopener">juego matricial</a>, $\phi(x,y)=x\trans Ay$ en
+$\Delta_{n}\times\Delta_{m}$, y la <a class="ext" href="convexa.html#clase-c19:def-brecha" target="_blank" rel="noopener">brecha</a> es
+$\mathcal{G}(x,y)=P(x)-D(y)$. Como
+$x\trans Ay=\sum_{j}(A\trans x)_{j}y_{j}$ es un promedio de las $(A\trans x)_{j}$
+con pesos $y_{j}$,</p>
+<div class="display">\[
+  P(x)=\max_{y\in\Delta_{m}}x\trans Ay=\max_{j}(A\trans x)_{j},
+\]</div>
+<p>alcanzado en el vértice $e_{j}$ de la $j$ mayor. Igual,
+$D(y)=\min_{x\in\Delta_{n}}x\trans(Ay)=\min_{i}(Ay)_{i}$
+(<a class="ext" href="convexa.html#clase-c19:obs-juego-vertices" target="_blank" rel="noopener">los vértices bastan</a>)
+$\Rightarrow\mathcal{G}(x,y)=\max_{j}(A\trans x)_{j}-\min_{i}(Ay)_{i}$.  □</p>
+<p>Con la $A$ dada,</p>
+<div class="display">\[
+  A\trans x=\begin{pmatrix}2p-1\\1-2p\end{pmatrix},\qquad
+  Ay=\begin{pmatrix}2q-1\\1-2q\end{pmatrix}
+  \ \Longrightarrow\
+  \mathcal{G}(x,y)=\lvert2p-1\rvert+\lvert2q-1\rvert .
+\]</div>
+<p>Por <a class="ext" href="convexa.html#clase-c19:cor-von-neumann" target="_blank" rel="noopener">von Neumann</a> hay punto de silla, y entonces
+<a class="ext" href="convexa.html#clase-c19:prop-brecha-cero" target="_blank" rel="noopener">$\mathcal{G}=0$ si y solo si $(x,y)$ es punto de
+silla</a> $\Rightarrow$ el único equilibrio es $p=q=\frac12$, es decir
+$x^{\star}=y^{\star}=(\frac12,\frac12)$, y el valor del juego es
+$P(x^{\star})=\max\{0,0\}=0$.  □</p></div>
+<div class="stmt ejercicio" id="ej:t13-3"><div class="head">Ejercicio 3</div><div class="body"><p>Demuestre que $P(x)=\sup _{y} \Phi(x, y)$ es convexa y que
+$D(y)=\inf _{x} \Phi(x, y)$ es cóncava. Dé un ejemplo en el que $\Phi$ sea
+suave pero $P$ no sea diferenciable.</p></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p109" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p109"><p>Con $\Phi(\cdot,y)$ convexa para cada $y$ y $\Phi(x,\cdot)$ cóncava para cada
+$x$ (<a class="ext" href="convexa.html#clase-c19:def-valores" target="_blank" rel="noopener">el marco del capítulo</a>). Sean $x_{1},x_{2}$ y
+$\theta\in[0,1]$. Para todo $y$,</p>
+<div class="display">\[
+  \Phi\bigl(\theta x_{1}+(1-\theta)x_{2},y\bigr)\leq\theta\Phi(x_{1},y)+(1-\theta)\Phi(x_{2},y)
+  \leq\theta P(x_{1})+(1-\theta)P(x_{2}),
+\]</div>
+<p>y tomando el supremo en $y$ a la izquierda,
+$P(\theta x_{1}+(1-\theta)x_{2})\leq\theta P(x_{1})+(1-\theta)P(x_{2})$. Igual,
+para todo $x$,</p>
+<div class="display">\[
+  \Phi\bigl(x,\theta y_{1}+(1-\theta)y_{2}\bigr)\geq\theta\Phi(x,y_{1})+(1-\theta)\Phi(x,y_{2})
+  \geq\theta D(y_{1})+(1-\theta)D(y_{2}),
+\]</div>
+<p>y el ínfimo en $x$ da la concavidad de $D$. Note que la convexidad de $P$ solo
+usa la de $\Phi$ en $x$, y la concavidad de $D$ solo la de $\Phi$ en $y$
+(<a class="ext" href="convexa.html#clase-c19:prop-primal-dual" target="_blank" rel="noopener">las dos funciones y los dos valores</a>).  □</p>
+<p><strong>Ejemplo.</strong> $\Phi(x,y)=xy$ en $\mathbb{R}\times[-1,1]$ es un polinomio,
+lineal en cada variable, y</p>
+<div class="display">\[
+  P(x)=\max_{\lvert y\rvert\leq1}xy=\lvert x\rvert,
+\]</div>
+<p>que no es derivable en $0$. El máximo salta de $y=-1$ a $y=1$ al cruzar $x=0$:
+un supremo de funciones suaves es suave solo si el maximizador se mueve con
+suavidad.  □</p></div>
+<div class="stmt ejercicio" id="ej:t13-4"><div class="head">Ejercicio 4</div><div class="body"><p>Sea $\Phi: \mathbb{R}^{n} \times \mathbb{R}^{m} \rightarrow \mathbb{R}$ de clase
+$C^{2}$ y sea $\left(x^{\star}, y^{\star}\right)$ un punto estacionario:</p>
+<div class="display">\[
+  \nabla_{x} \Phi\left(x^{\star}, y^{\star}\right)=0, \quad \nabla_{y} \Phi\left(x^{\star}, y^{\star}\right)=0 .
+\]</div>
+<p>Suponga que</p>
+<div class="display">\[
+  \nabla_{x x}^{2} \Phi\left(x^{\star}, y^{\star}\right) \succ 0, \quad \nabla_{y y}^{2} \Phi\left(x^{\star}, y^{\star}\right) \prec 0 .
+\]</div>
+<ol class="lista"><li><p>Pruebe que existen vecindades $U$ de $x^{\star}$ y $V$ de $y^{\star}$
+    tales que</p>
+<div class="display">\[
+      \Phi\left(x^{\star}, y\right) \leq \Phi\left(x^{\star}, y^{\star}\right) \leq \Phi\left(x, y^{\star}\right) \quad \text { para todo }(x, y) \in U \times V .
+    \]</div>
+<p>Es decir, $\left(x^{\star}, y^{\star}\right)$ es un punto de silla local.</p></li><li><p>Observe que no se impone ninguna condición sobre el bloque mixto
+    $\nabla_{x y}^{2} \Phi\left(x^{\star}, y^{\star}\right)$. Para</p>
+<div class="display">\[
+      \Phi(x, y)=x^{2}+2 a x y-y^{2}, \quad a \in \mathbb{R},
+    \]</div>
+<p>verifique directamente que $(0,0)$ es un punto de silla y analice la
+    Hessiana completa.</p></li></ol></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p110" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p110"><p><em>a)</em> $\Phi\in C^{2}\Rightarrow x\mapsto\nabla_{xx}^{2}\Phi(x,y^{\star})$
+es continua, y el menor valor propio de una matriz simétrica es continuo
+(es $\min_{\lVert v\rVert=1}v\trans Mv$, un mínimo de funciones
+$1$-Lipschitz en $M$). Como en $x^{\star}$ es positivo, hay una bola $U$ de
+centro $x^{\star}$ con $\nabla_{xx}^{2}\Phi(x,y^{\star})\succ0$ para
+$x\in U$. Para $x\in U$, por <a class="ext" href="convexa.html#clase-c1:teo-taylor2" target="_blank" rel="noopener">Taylor de segundo orden</a> en
+la <a class="ext" href="convexa.html#clase-c1:cor-valor-medio" target="_blank" rel="noopener">forma de valor medio</a> aplicado a
+$\Phi(\cdot,y^{\star})$, hay $\xi\in[x^{\star},x]\subset U$ con</p>
+<div class="display">\[
+  \Phi(x,y^{\star})=\Phi(x^{\star},y^{\star})+\underbrace{\langle\nabla_{x}\Phi(x^{\star},y^{\star}),x-x^{\star}\rangle}_{=0}
+   +\tfrac12(x-x^{\star})\trans\nabla_{xx}^{2}\Phi(\xi,y^{\star})(x-x^{\star})
+   \geq\Phi(x^{\star},y^{\star}).
+\]</div>
+<p>Similarmente hay una bola $V$ de centro $y^{\star}$ con
+$\nabla_{yy}^{2}\Phi(x^{\star},y)\prec0$ en $V$, y la misma cuenta con
+$\Phi(x^{\star},\cdot)$ da $\Phi(x^{\star},y)\leq\Phi(x^{\star},y^{\star})$ en $V$.
+Solo intervienen las rebanadas $\Phi(\cdot,y^{\star})$ y $\Phi(x^{\star},\cdot)$,
+y por eso el bloque mixto no aparece.  □</p>
+<p><em>b)</em> $\Phi(0,y)=-y^{2}\leq0=\Phi(0,0)\leq x^{2}=\Phi(x,0)$ para todos
+$x,y$: punto de silla global para todo $a$. La Hessiana completa es</p>
+<div class="display">\[
+  \nabla^{2}\Phi=\begin{pmatrix}2&amp;2a\\2a&amp;-2\end{pmatrix},\qquad
+  \det=-4(1+a^{2})&lt;0,\qquad\text{valores propios }\pm2\sqrt{1+a^{2}},
+\]</div>
+<p>indefinida para todo $a$, y no dice nada de la silla: lo que importa son los
+bloques diagonales $2\succ0$ y $-2\prec0$. El objeto natural es la derivada del
+<a class="ext" href="convexa.html#clase-c19:def-operador" target="_blank" rel="noopener">operador</a> $F=(\nabla_{x}\Phi,-\nabla_{y}\Phi)$,</p>
+<div class="display">\[
+  DF=\begin{pmatrix}2&amp;2a\\-2a&amp;2\end{pmatrix}
+  =2I+\begin{pmatrix}0&amp;2a\\-2a&amp;0\end{pmatrix},
+\]</div>
+<p>donde el acoplamiento es la parte antisimétrica y desaparece de
+$\langle DF\,v,v\rangle=2\lVert v\rVert^{2}$
+(<a class="ext" href="convexa.html#clase-c19:obs-descomposicion" target="_blank" rel="noopener">la parte diagonal y la parte antisimétrica</a>).  □</p></div>
+<div class="stmt ejercicio" id="ej:t13-5"><div class="head">Ejercicio 5</div><div class="body"><p>Considere, para $a \in \mathbb{R}$,</p>
+<div class="display">\[
+  \Phi(x, y)=|x|^{3 / 2}+a x y-|y|^{3 / 2}, \quad(x, y) \in \mathbb{R}^{2}
+\]</div>
+<p>Verifique que $\Phi$ es diferenciable y convexa-cóncava, pero no es $C^{2}$ en
+el origen. Calcule el operador de silla y demuestre directamente su monotonía,
+mostrando cómo se cancelan los términos de acoplamiento que contienen $a$.
+Finalmente, pruebe que $F$ no es Lipschitz en ninguna vecindad del origen, su
+único punto de silla.</p></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p111" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p111"><p>Sea $h(t)=\lvert t\rvert^{3/2}$. Para $t\neq0$, $h&#x27;(t)=\frac32\operatorname{sgn}(t)\lvert t\rvert^{1/2}$,
+y en $0$, $\frac{h(t)-h(0)}{t}=\operatorname{sgn}(t)\lvert t\rvert^{1/2}\to0$
+$\Rightarrow h&#x27;(0)=0$, y $h&#x27;(t)=\frac32\operatorname{sgn}(t)\lvert t\rvert^{1/2}$
+es continua en todo $\mathbb{R}$ $\Rightarrow h\in C^{1}$ y
+$\Phi=h(x)+axy-h(y)\in C^{1}(\mathbb{R}^{2})$.</p>
+<p><strong>Convexo-cóncava.</strong> $h&#x27;$ es no decreciente $\Rightarrow h$ es convexa
+(<a class="ext" href="convexa.html#clase-c8:teo-c1" target="_blank" rel="noopener">caracterización $C^{1}$</a>). Así $\Phi(\cdot,y)=h+(ay)\,\cdot$
+es convexa y $\Phi(x,\cdot)=(ax)\,\cdot-h$ es cóncava.</p>
+<p><strong>No $C^{2}$.</strong> $\partial_{x}\Phi(x,0)=h&#x27;(x)$ y
+$\frac{h&#x27;(t)-h&#x27;(0)}{t}=\frac32\lvert t\rvert^{-1/2}\to\infty$ $\Rightarrow$
+$\partial_{xx}\Phi(0,0)$ no existe.</p>
+<p><strong>Operador.</strong> Por la <a class="ext" href="convexa.html#clase-c19:def-operador" target="_blank" rel="noopener">definición</a>,</p>
+<div class="display">\[
+  F(x,y)=\begin{pmatrix}\partial_{x}\Phi\\-\partial_{y}\Phi\end{pmatrix}
+  =\begin{pmatrix}h&#x27;(x)+ay\\h&#x27;(y)-ax\end{pmatrix}.
+\]</div>
+<p><strong>Monotonía.</strong> Con $z=(x,y)$ y $w=(u,v)$,</p>
+<div class="display">\[
+  \begin{aligned}
+  \langle F(z)-F(w),z-w\rangle
+  &amp;=\bigl(h&#x27;(x)-h&#x27;(u)\bigr)(x-u)+a(y-v)(x-u)\\
+  &amp;\quad+\bigl(h&#x27;(y)-h&#x27;(v)\bigr)(y-v)-a(x-u)(y-v)\\
+  &amp;=\bigl(h&#x27;(x)-h&#x27;(u)\bigr)(x-u)+\bigl(h&#x27;(y)-h&#x27;(v)\bigr)(y-v)\geq0,
+  \end{aligned}
+\]</div>
+<p>porque los dos términos con $a$ son iguales con signo contrario y $h&#x27;$ es no
+decreciente.  □</p>
+<p><strong>Única silla.</strong> En $\mathbb{R}^{2}$ entero, ser punto de silla es $F(z)=0$
+(<a class="ext" href="convexa.html#clase-c19:prop-vi" target="_blank" rel="noopener">punto de silla como desigualdad variacional</a>). Si
+$F(z)=0$, multiplicando la primera componente por $x$, la segunda por $y$ y
+sumando, el acoplamiento se cancela otra vez:</p>
+<div class="display">\[
+  0=xh&#x27;(x)+yh&#x27;(y)=\tfrac32\bigl(\lvert x\rvert^{3/2}+\lvert y\rvert^{3/2}\bigr)
+  \ \Longrightarrow\ x=y=0,
+\]</div>
+<p>y $F(0)=0$ $\Rightarrow(0,0)$ es la única silla.</p>
+<p><strong>No Lipschitz.</strong> Para $t\neq0$,</p>
+<div class="display">\[
+  \frac{\lVert F(t,0)-F(0,0)\rVert}{\lVert(t,0)\rVert}
+  \geq\frac{\lvert h&#x27;(t)\rvert}{\lvert t\rvert}=\frac32\lvert t\rvert^{-1/2}
+  \xrightarrow[t\to0]{}\infty,
+\]</div>
+<p>así que ninguna constante sirve en ninguna vecindad del origen. Las tasas del
+<a class="ext" href="convexa.html#clase-c19:teo-extragradiente" target="_blank" rel="noopener">extragradiente</a>, que piden $F$ Lipschitz, no se
+aplican.  □</p></div>
+<div class="stmt ejercicio" id="ej:t13-6"><div class="head">Ejercicio 6$^{*}$</div><div class="body"><p>Sean $A \in \mathbb{R}^{m \times n}, b \in \mathbb{R}^{m}$ y
+$c \in \mathbb{R}^{n}$. Suponga factible el programa</p>
+<div class="display">\[
+  p_{\text {bin }}:=\min \left\{c^{\top} x: A x \leq b, x_{i} \in\{0,1\}(i=1, \ldots, n)\right\} .
+\]</div>
+<p>Para obtener cotas inferiores de $p_{\text {bin }}$ estudiaremos dos
+relajaciones.</p>
+<ol class="lista"><li><p>Reemplace la restricción $x_{i} \in\{0,1\}$ por la ecuación
+    $x_{i}\left(1-x_{i}\right)=0$, con $x \in \mathbb{R}^{n}$. Introduzca
+    multiplicadores $\lambda \in \mathbb{R}_{+}^{m}$ para $A x \leq b$ y
+    $\mu \in \mathbb{R}^{n}$ (sin restricciones de signo) para las ecuaciones
+    cuadráticas. Escriba el Lagrangiano y calcule su función dual
+    $q(\lambda, \mu)$, precisando cuándo es finita.</p></li><li><p>Para $\lambda \geq 0$ fijo, defina
+    $s_{i}=c_{i}+\left(A^{\top} \lambda\right)_{i}$. Demuestre que</p>
+<div class="display">\[
+      \sup _{\mu \in \mathbb{R}^{n}} q(\lambda, \mu)=-b^{\top} \lambda+\sum_{i=1}^{n} \min\left\{0, s_{i}\right\} .
+    \]</div>
+<p>Interprete por qué, a pesar de que el problema binario no es convexo, el
+    valor de su dual lagrangiano siempre proporciona una cota inferior.</p></li><li><p>Considere la relajación lineal</p>
+<div class="display">\[
+      p_{\mathrm{LP}}:=\min\left\{c^{\top} x: A x \leq b, 0 \leq x_{i} \leq 1(i=1, \ldots, n)\right\} .
+    \]</div>
+<p>Derive una formulación dual para este problema y concluya que el valor
+    óptimo del dual obtenido en (a) coincide con $p_{\text {LP }}$. Justifique
+    cada igualdad de valores utilizada.</p></li><li><p>Construya un ejemplo con $p_{\mathrm{LP}}&lt;p_{\text {bin }}$ ¿Por qué la
+    igualdad de los valores de las dos relajaciones no implica que recuperemos
+    una solución binaria óptima?</p></li></ol></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p112" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p112"><p><em>a)</em> Con $s=c+A\trans\lambda$,</p>
+<div class="display">\[
+  \Lag(x,\lambda,\mu)=c\trans x+\lambda\trans(Ax-b)+\sum_{i}\mu_{i}x_{i}(1-x_{i})
+  =-b\trans\lambda+\sum_{i=1}^{n}\bigl(-\mu_{i}x_{i}^{2}+(s_{i}+\mu_{i})x_{i}\bigr),
+\]</div>
+<p>que se separa por coordenadas. El ínfimo en $x_{i}\in\mathbb{R}$ de
+$-\mu_{i}x_{i}^{2}+(s_{i}+\mu_{i})x_{i}$ es</p>
+<ul class="lista"><li><p>$-\infty$ si $\mu_{i}&gt;0$ (parábola cóncava);</p></li><li><p>$0$ si $\mu_{i}=0$ y $s_{i}=0$, y $-\infty$ si $\mu_{i}=0\neq s_{i}$
+    (lineal);</p></li><li><p>$\dfrac{(s_{i}+\mu_{i})^{2}}{4\mu_{i}}$ si $\mu_{i}&lt;0$, alcanzado en
+    $x_{i}=\frac{s_{i}+\mu_{i}}{2\mu_{i}}$ (parábola convexa, pues
+    $\min_{t}\alpha t^{2}+\beta t=-\frac{\beta^{2}}{4\alpha}$ con $\alpha=-\mu_{i}&gt;0$).</p></li></ul>
+<p>$\Rightarrow q(\lambda,\mu)=-b\trans\lambda+\sum_{i}\frac{(s_{i}+\mu_{i})^{2}}{4\mu_{i}}$,
+con el término $i$ igual a $0$ si $\mu_{i}=s_{i}=0$, y $q$ es finita si y solo
+si para cada $i$, $\mu_{i}&lt;0$ o $\mu_{i}=s_{i}=0$.</p>
+<p><em>b)</em> Las coordenadas se separan, así que basta maximizar cada término en
+$\mu_{i}$. Con $\nu=-\mu_{i}&gt;0$,</p>
+<div class="display">\[
+  \frac{(s_{i}-\nu)^{2}}{-4\nu}=\frac{s_{i}}2-\Bigl(\frac{s_{i}^{2}}{4\nu}+\frac{\nu}4\Bigr)
+  \leq\frac{s_{i}}2-\frac{\lvert s_{i}\rvert}2=\min\{0,s_{i}\},
+\]</div>
+<p>por la desigualdad de las medias $\frac{s_{i}^{2}}{4\nu}+\frac\nu4\geq2\sqrt{\frac{s_{i}^{2}}{16}}$,
+con igualdad en $\nu=\lvert s_{i}\rvert$ si $s_{i}\neq0$. Si $s_{i}=0$ el
+término vale $-\nu/4\to0$ y el valor $0$ se alcanza en $\mu_{i}=0$. En todos los
+casos el supremo es $\min\{0,s_{i}\}$ $\Rightarrow$</p>
+<div class="display">\[
+  \sup_{\mu}q(\lambda,\mu)=-b\trans\lambda+\sum_{i=1}^{n}\min\{0,s_{i}\}. \qquad
+\]</div>
+<p><strong>Cota inferior.</strong> La <a class="ext" href="convexa.html#clase-c18:teo-debil" target="_blank" rel="noopener">dualidad débil</a> no usa
+convexidad: si $x$ es binario y factible, $x_{i}(1-x_{i})=0$ y
+$\lambda\trans(Ax-b)\leq0$, así que</p>
+<div class="display">\[
+  q(\lambda,\mu)\leq\Lag(x,\lambda,\mu)=c\trans x+\lambda\trans(Ax-b)\leq c\trans x .
+\]</div>
+<p>$q$ es un ínfimo sobre todo $\mathbb{R}^{n}$, que contiene a los factibles, y es
+cóncava por ser ínfimo de afines (<a class="ext" href="convexa.html#clase-c18:obs-concava" target="_blank" rel="noopener">concavidad de $q$</a>),
+aunque el primal no sea convexo. Lo que se puede perder es la igualdad.</p>
+<p><em>c)</em> En forma estándar, con holguras $t=b-Ax\geq0$ y $r=\mathbf 1-x\geq0$,
+el <a class="ext" href="convexa.html#clase-c18:def-pl" target="_blank" rel="noopener">dual</a> de $p_{\mathrm{LP}}$ es, con $\lambda,w\geq0$ los
+multiplicadores de $Ax\leq b$ y $x\leq\mathbf 1$,</p>
+<div class="display">\[
+  d_{\mathrm{LP}}=\max\ -b\trans\lambda-\mathbf 1\trans w\quad\text{s.a.}\quad
+  c+A\trans\lambda+w\geq0,\quad\lambda,w\geq0 .
+\]</div>
+<p>Ahora la cadena de igualdades:</p>
+<div class="display">\[
+  \sup_{\lambda\geq0,\mu}q
+  \overset{(1)}{=}\sup_{\lambda\geq0}\Bigl\{-b\trans\lambda+\sum_{i}\min\{0,s_{i}\}\Bigr\}
+  \overset{(2)}{=}d_{\mathrm{LP}}
+  \overset{(3)}{=}p_{\mathrm{LP}} .
+\]</div>
+<p>(1) es b). (2): para $\lambda$ fijo, $w\geq0$ y $w_{i}\geq-s_{i}$, así que el
+mejor es $w_{i}=\max\{0,-s_{i}\}$ y $-\mathbf 1\trans w=\sum_{i}\min\{0,s_{i}\}$.
+(3): el binario factible es factible para el LP y $[0,1]^{n}$ es compacto
+$\Rightarrow p_{\mathrm{LP}}\in\mathbb{R}$, y aplica la
+<a class="ext" href="convexa.html#clase-c18:teo-pl" target="_blank" rel="noopener">dualidad fuerte en programación lineal</a>, sin Slater.  □</p>
+<p><em>d)</em> $n=m=1$, $\min\{-x:2x\leq1,\ x\in\{0,1\}\}$: el único binario
+factible es $0$ $\Rightarrow p_{\mathrm{bin}}=0$, y
+$p_{\mathrm{LP}}=\min_{0\leq x\leq1/2}(-x)=-\frac12&lt;0$. Por c) el dual
+lagrangiano también vale $-\frac12$, con $\lambda^{\star}=\frac12$ y
+$s=-1+2\lambda^{\star}=0$: no hay punto de silla, porque la brecha es
+$\frac12$, y el minimizador del LP es $x=\frac12$, fraccionario.</p>
+<p>Las dos relajaciones coinciden <em>entre sí</em>, no con $p_{\mathrm{bin}}$. El
+valor común es $p_{\mathrm{LP}}$, y un óptimo del LP o un minimizador de
+$\Lag(\cdot,\lambda^{\star},\mu^{\star})$ puede ser fraccionario o no factible:
+solo cuando la brecha con $p_{\mathrm{bin}}$ es cero hay
+<a class="ext" href="convexa.html#clase-c18:teo-silla" target="_blank" rel="noopener">punto de silla</a> y se recupera un binario óptimo.  □</p></div>
+<h4 id="ejercicios-convexa-x15">Tarea 14</h4>
+<div class="stmt ejercicio" id="ej:t14-1"><div class="head">Ejercicio 1</div><div class="body"><p>Escriba la matriz de iteración del método extragradiente aplicado a
+$\Phi(x, y)=x y$. Determine exactamente los pasos para los cuales converge y el
+paso que minimiza el radio espectral.</p></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p113" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p113"><p>En <a class="ext" href="convexa.html#clase-c19:ej-bilineal" target="_blank" rel="noopener">el problema bilineal</a>, $Z=\mathbb{R}^{2}$ y
+$F(z)=Bz$ con
+$B=</p>
+<div class="display">\begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix}</div>
+<p>$, $B^{2}=-I$. El
+<a class="ext" href="convexa.html#clase-c19:def-extragradiente" target="_blank" rel="noopener">extragradiente</a> con paso $\alpha&gt;0$ es</p>
+<div class="display">\[
+  w^{k}=z^{k}-\alpha Bz^{k},\qquad
+  z^{k+1}=z^{k}-\alpha Bw^{k}=(I-\alpha B+\alpha^{2}B^{2})z^{k}
+\]</div>
+<p>$\Rightarrow$</p>
+<div class="display">\[
+  M_{\alpha}=(1-\alpha^{2})I-\alpha B=\begin{pmatrix}1-\alpha^{2}&amp;-\alpha\\\alpha&amp;1-\alpha^{2}\end{pmatrix}.
+\]</div>
+<p>Los valores propios de $B$ son $\pm i$, así que los de $M_{\alpha}$ son
+$1-\alpha^{2}\mp i\alpha$ y</p>
+<div class="display">\[
+  \rho(M_{\alpha})^{2}=(1-\alpha^{2})^{2}+\alpha^{2}=1-\alpha^{2}+\alpha^{4}.
+\]</div>
+<p>Más aún, $M_{\alpha}\trans M_{\alpha}=\rho^{2}I$: $M_{\alpha}$ es $\rho$ por una
+rotación, y $\lVert z^{k}\rVert=\rho^{k}\lVert z^{0}\rVert$ exactamente.</p>
+<p><strong>Convergencia.</strong> $\rho&lt;1\iff\alpha^{4}-\alpha^{2}&lt;0\iff0&lt;\alpha&lt;1$; para
+$\alpha=1$ los iterados giran sin acercarse y para $\alpha&gt;1$ divergen. Es el
+mismo umbral $\alpha&lt;1/L$ del <a class="ext" href="convexa.html#clase-c19:teo-extragradiente" target="_blank" rel="noopener">teorema de
+convergencia</a>, porque aquí $L=\lVert B\rVert=1$.</p>
+<p><strong>Paso óptimo.</strong> Con $t=\alpha^{2}\in(0,1)$, $t^{2}-t$ es mínimo en
+$t=\frac12$ $\Rightarrow\alpha^{\star}=\frac1{\sqrt2}$ y</p>
+<div class="display">\[
+  \rho(M_{\alpha^{\star}})=\sqrt{1-\tfrac12+\tfrac14}=\frac{\sqrt3}2 .
+\]</div>
+<p>Compare con el descenso-ascenso, cuya matriz $I-\alpha B$ tiene
+$\rho=\sqrt{1+\alpha^{2}}&gt;1$ para todo $\alpha$: el término $\alpha^{2}B^{2}=-\alpha^{2}I$
+que añade la extrapolación es el que contrae.  □</p></div>
+<div class="stmt ejercicio" id="ej:t14-2"><div class="head">Ejercicio 2</div><div class="body"><p>Para cada uno de los modelos siguientes, identifique $f, g, K$ y $g^{*}$,
+escriba su formulación de silla e identifique los operadores proximales
+$\operatorname{prox}_{\tau f}$ y $\operatorname{prox}_{\sigma g^{*}}$.</p>
+<ol class="lista"><li><p>Lasso: $\min _{x}\left\{\frac{1}{2}\|A x-b\|^{2}+\lambda\|x\|_{1}\right\}$,
+    con $\lambda&gt;0$.</p></li><li><p>Norma euclidiana con restricción:
+    $\min _{x \in C}\left\{\frac{1}{2}\|x-b\|^{2}+\lambda\|K x\|_{2}\right\}$,
+    donde $C$ es no vacío, cerrado y convexo y $\lambda&gt;0$.</p></li><li><p>Restricciones lineales de desigualdad: $\min _{x}\|x\|_{1}$ sujeto a
+    $A x \leq b$, donde $f$ es propia, cerrada y convexa.</p></li></ol></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p114" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p114"><p>En los tres se usa <a class="ext" href="convexa.html#clase-c19:prop-compuesto" target="_blank" rel="noopener">el problema compuesto como
+min-max</a>: $\min_{x}f(x)+g(Kx)=\min_{x}\max_{y}\,f(x)+\langle Kx,y\rangle-g^{*}(y)$.</p>
+<p><em>a)</em> $f=\lambda\lVert\cdot\rVert_{1}$, $g(z)=\frac12\lVert z-b\rVert^{2}$,
+$K=A$. Con $w=z-b$,
+$g^{*}(y)=\langle b,y\rangle+\sup_{w}\{\langle y,w\rangle-\frac12\lVert w\rVert^{2}\}
+=\frac12\lVert y\rVert^{2}+\langle b,y\rangle$
+(<a class="ext" href="convexa.html#clase-c11:ej-cuadratica" target="_blank" rel="noopener">conjugada de una cuadrática</a>). Silla:</p>
+<div class="display">\[
+  \min_{x}\max_{y}\ \lambda\lVert x\rVert_{1}+\langle Ax,y\rangle-\tfrac12\lVert y\rVert^{2}-\langle b,y\rangle .
+\]</div>
+<p>$\operatorname{prox}_{\tau f}=S_{\tau\lambda}$, el
+<a class="ext" href="convexa.html#clase-c17:ej-umbral" target="_blank" rel="noopener">umbral suave</a>. Para
+$\operatorname{prox}_{\sigma g^{*}}(v)$, la condición
+$y+b+\frac1\sigma(y-v)=0$ da</p>
+<div class="display">\[
+  \operatorname{prox}_{\sigma g^{*}}(v)=\frac{v-\sigma b}{1+\sigma}.
+\]</div>
+<p>(La otra partición, $f=\frac12\lVert A\cdot-b\rVert^{2}$, $g=\lambda\lVert\cdot\rVert_{1}$,
+$K=I$, pide en $\operatorname{prox}_{\tau f}$ resolver
+$(I+\tau A\trans A)x=v+\tau A\trans b$.)</p>
+<p><em>b)</em> $f(x)=\frac12\lVert x-b\rVert^{2}+\delta_{C}(x)$,
+$g=\lambda\lVert\cdot\rVert_{2}$, y $K$ la matriz del enunciado.
+$g^{*}=\delta_{\{\lVert y\rVert_{2}\leq\lambda\}}$
+(<a class="ext" href="convexa.html#clase-c11:ej-norma" target="_blank" rel="noopener">conjugada de una norma</a>). Silla:</p>
+<div class="display">\[
+  \min_{x\in C}\ \max_{\lVert y\rVert_{2}\leq\lambda}\ \tfrac12\lVert x-b\rVert^{2}+\langle Kx,y\rangle .
+\]</div>
+<p>Completando el cuadrado,
+$\frac12\lVert x-b\rVert^{2}+\frac1{2\tau}\lVert x-v\rVert^{2}
+=\frac{1+\tau}{2\tau}\bigl\lVert x-\frac{v+\tau b}{1+\tau}\bigr\rVert^{2}+\text{cte}$
+$\Rightarrow$</p>
+<div class="display">\[
+  \operatorname{prox}_{\tau f}(v)=\operatorname{proj}_{C}\Bigl(\frac{v+\tau b}{1+\tau}\Bigr),
+  \qquad
+  \operatorname{prox}_{\sigma g^{*}}(v)=\operatorname{proj}_{\lambda B_{2}}(v)=\min\Bigl\{1,\frac{\lambda}{\lVert v\rVert_{2}}\Bigr\}v,
+\]</div>
+<p>por <a class="ext" href="convexa.html#clase-c17:ej-indicadora" target="_blank" rel="noopener">la indicadora</a> y la
+<a class="ext" href="convexa.html#clase-c5:ej-proyecciones" target="_blank" rel="noopener">proyección sobre la bola</a>.</p>
+<p><em>c)</em> $f=\lVert\cdot\rVert_{1}$, $g=\delta_{\{z\leq b\}}$, $K=A$. Por
+<a class="ext" href="convexa.html#clase-c11:ej-indicadora" target="_blank" rel="noopener">la conjugada de la indicadora</a>,</p>
+<div class="display">\[
+  g^{*}(y)=\sup_{z\leq b}\langle y,z\rangle=
+  \begin{cases}\langle b,y\rangle,&amp;y\geq0,\\+\infty,&amp;\text{si no,}\end{cases}
+\]</div>
+<p>porque si $y_{j}&lt;0$ se manda $z_{j}\to-\infty$, y si $y\geq0$ el supremo está
+en $z=b$. Silla, que es el Lagrangiano del problema:</p>
+<div class="display">\[
+  \min_{x}\ \max_{y\geq0}\ \lVert x\rVert_{1}+\langle Ax-b,y\rangle .
+\]</div>
+<p>$\operatorname{prox}_{\tau f}=S_{\tau}$, y
+$\operatorname{prox}_{\sigma g^{*}}(v)=\operatorname*{argmin}_{y\geq0}\langle b,y\rangle+\frac1{2\sigma}\lVert y-v\rVert^{2}
+=\operatorname{proj}_{\mathbb{R}^{m}_{+}}(v-\sigma b)=(v-\sigma b)_{+}$.  □</p></div>
+<div class="stmt ejercicio" id="ej:t14-3"><div class="head">Ejercicio 3</div><div class="body"><p>Sean $X$ e $Y$ poliedros no vacíos y compactos. Demuestre la igualdad
+$\min _{x \in X} \max _{y \in Y} x^{\top} A y=\max _{y \in Y} \min _{x \in X} x^{\top} A y$
+mediante dualidad de programación lineal. Para ello, represente $X$ e $Y$ como
+envolventes convexas de sus vértices y explique cómo las mejores respuestas de
+los jugadores conducen a un par de programas lineales duales.</p></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p115" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p115"><p>Sean $X=\conv\{u_{1},\dots,u_{p}\}$ e $Y=\conv\{v_{1},\dots,v_{q}\}$ con sus
+vértices, $U=(u_{1}\cdots u_{p})$, $V=(v_{1}\cdots v_{q})$ y
+$M=U\trans AV\in\mathbb{R}^{p\times q}$, $M_{kl}=u_{k}\trans Av_{l}$. Entonces
+$X=\{U\alpha:\alpha\in\Delta_{p}\}$, $Y=\{V\beta:\beta\in\Delta_{q}\}$ y
+$x\trans Ay=\alpha\trans M\beta$: es el <a class="ext" href="convexa.html#clase-c19:ej-juego" target="_blank" rel="noopener">juego matricial</a>
+con matriz $M$.</p>
+<p><strong>Mejores respuestas.</strong> Fijado $x=U\alpha$, $y\mapsto x\trans Ay$ es lineal
+y su máximo sobre $Y$ está en un vértice:
+$\max_{y\in Y}x\trans Ay=\max_{l}(M\trans\alpha)_{l}$
+(<a class="ext" href="convexa.html#clase-c19:obs-juego-vertices" target="_blank" rel="noopener">los vértices bastan</a>). Igual,
+$\min_{x\in X}x\trans Ay=\min_{k}(M\beta)_{k}$. Escribiendo el máximo y el
+mínimo con una variable epigráfica,</p>
+<div class="display">\[
+  \begin{aligned}
+  \text{(P)}\quad&amp;\min_{x\in X}\max_{y\in Y}x\trans Ay=\min_{\alpha,t}\ t\quad\text{s.a.}\quad M\trans\alpha\leq t\mathbf 1,\ \ \mathbf 1\trans\alpha=1,\ \ \alpha\geq0,\\
+  \text{(D)}\quad&amp;\max_{y\in Y}\min_{x\in X}x\trans Ay=\max_{\beta,s}\ s\quad\text{s.a.}\quad M\beta\geq s\mathbf 1,\ \ \mathbf 1\trans\beta=1,\ \ \beta\geq0 .
+  \end{aligned}
+\]</div>
+<p><strong>Son duales.</strong> Con multiplicadores $\beta\geq0$ para
+$M\trans\alpha-t\mathbf 1\leq0$, $s$ libre para $1-\mathbf 1\trans\alpha=0$ y
+$\gamma\geq0$ para $-\alpha\leq0$,</p>
+<div class="display">\[
+  \Lag=t+\beta\trans(M\trans\alpha-t\mathbf 1)+s(1-\mathbf 1\trans\alpha)-\gamma\trans\alpha
+  =t(1-\mathbf 1\trans\beta)+\alpha\trans(M\beta-s\mathbf 1-\gamma)+s .
+\]</div>
+<p>El ínfimo en $(t,\alpha)$ libres es $s$ si $\mathbf 1\trans\beta=1$ y
+$M\beta-s\mathbf 1=\gamma\geq0$, y $-\infty$ si no: el dual de (P) es (D).</p>
+<p><strong>Igualdad.</strong> (P) es factible y su valor es finito, porque
+$t\geq\max_{l}(M\trans\alpha)_{l}\geq\min_{k,l}M_{kl}$. Pasando (P) a forma
+estándar ($t=t^{+}-t^{-}$ y una holgura por desigualdad), la
+<a class="ext" href="convexa.html#clase-c18:teo-pl" target="_blank" rel="noopener">dualidad fuerte en programación lineal</a> da que los dos
+alcanzan su valor y $p^{\star}=d^{\star}$ $\Rightarrow$
+$\min_{X}\max_{Y}x\trans Ay=\max_{Y}\min_{X}x\trans Ay$. Los óptimos
+$\alpha^{\star},\beta^{\star}$ dan el punto de silla
+$(U\alpha^{\star},V\beta^{\star})$.  □</p></div>
+<div class="stmt ejercicio" id="ej:t14-4"><div class="head">Ejercicio 4</div><div class="body"><p>Considere el operador $T: \mathbb{R}^{2} \rightarrow \mathbb{R}^{2}$ dado por
+$T(x, y)=(y,-x)$.</p>
+<ol class="lista"><li><p>Demuestre que $T$ es monótono, pero no fuertemente monótono. Muestre
+    directamente que $I+\gamma T$ es sobreyectivo para todo $\gamma&gt;0$ y
+    deduzca la maximalidad de $T$ mediante Minty.</p></li><li><p>Calcule explícitamente $J_{\gamma T}$ y su norma operador. Compárela
+    con la norma de $I-\gamma T$.</p></li><li><p>Explique por qué el paso implícito $z^{k+1}=J_{\gamma T}\left(z^{k}\right)$
+    es contractivo mientras el paso explícito
+    $z^{k+1}=z^{k}-\gamma T\left(z^{k}\right)$ es expansivo.</p></li></ol></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p116" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p116"><p>$T=B=</p>
+<div class="display">\begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix}</div>
+<p>$, con $B\trans=-B$, $B\trans B=I$ y
+$\langle Bz,z\rangle=0$ para todo $z$.</p>
+<p><em>a)</em> $\langle Tz-Tw,z-w\rangle=\langle B(z-w),z-w\rangle=0\geq0$:
+<a class="ext" href="convexa.html#clase-c20:def-monotono" target="_blank" rel="noopener">monótono</a>. No es fuertemente monótono, pues
+$0\geq\mu\lVert z-w\rVert^{2}$ falla para todo $\mu&gt;0$ y $z\neq w$.</p>
+<div class="display">\[
+  I+\gamma T=\begin{pmatrix}1&amp;\gamma\\-\gamma&amp;1\end{pmatrix},\qquad\det=1+\gamma^{2}&gt;0
+\]</div>
+<p>$\Rightarrow$ invertible, en particular sobreyectivo, para todo $\gamma&gt;0$. Por
+<a class="ext" href="convexa.html#clase-c20:teo-minty" target="_blank" rel="noopener">Minty</a>, $T$ es maximalmente monótono.  □</p>
+<p><em>b)</em></p>
+<div class="display">\[
+  J_{\gamma T}=(I+\gamma B)^{-1}=\frac1{1+\gamma^{2}}\begin{pmatrix}1&amp;-\gamma\\\gamma&amp;1\end{pmatrix}.
+\]</div>
+<p>Como $(I\pm\gamma B)\trans(I\pm\gamma B)=I\pm\gamma(B+B\trans)+\gamma^{2}B\trans B=(1+\gamma^{2})I$,</p>
+<div class="display">\[
+  \lVert(I\pm\gamma B)z\rVert=\sqrt{1+\gamma^{2}}\,\lVert z\rVert
+  \ \Longrightarrow\
+  \lVert J_{\gamma T}\rVert=\frac1{\sqrt{1+\gamma^{2}}}&lt;1&lt;\sqrt{1+\gamma^{2}}=\lVert I-\gamma T\rVert .
+\]</div>
+<p><em>c)</em> Los dos pasos son $\sqrt{1+\gamma^{2}}^{\,\mp1}$ por una rotación:</p>
+<div class="display">\[
+  \lVert z^{k}\rVert=(1+\gamma^{2})^{-k/2}\lVert z^{0}\rVert\to0
+  \qquad\text{y}\qquad
+  \lVert z^{k}\rVert=(1+\gamma^{2})^{k/2}\lVert z^{0}\rVert\to\infty .
+\]</div>
+<p>La razón es que $Bz\perp z$. El paso explícito sale de $z^{k}$ por la tangente
+al círculo, y por Pitágoras
+$\lVert z^{k}-\gamma Bz^{k}\rVert^{2}=\lVert z^{k}\rVert^{2}+\gamma^{2}\lVert z^{k}\rVert^{2}$.
+En el implícito es al revés: $z^{k}=z^{k+1}+\gamma Bz^{k+1}$ y el mismo
+Pitágoras da $\lVert z^{k}\rVert^{2}=(1+\gamma^{2})\lVert z^{k+1}\rVert^{2}$. En
+general el resolvente de un maximalmente monótono es
+<a class="ext" href="convexa.html#clase-c20:teo-firme" target="_blank" rel="noopener">firmemente no expansivo</a>; aquí además contrae porque
+$\lVert Tz\rVert=\lVert z\rVert$. Es el mismo fenómeno del
+<a class="ext" href="convexa.html#clase-c19:ej-bilineal" target="_blank" rel="noopener">problema bilineal</a>.  □</p></div>
+<div class="stmt ejercicio" id="ej:t14-5"><div class="head">Ejercicio 5</div><div class="body"><p>Sean $m \geq 2$ y $f_{i}: \mathbb{R}^{n} \rightarrow(-\infty,+\infty]$ propias,
+cerradas y convexas. Derive ADMM para</p>
+<div class="display">\[
+  \min _{x_{1}, \ldots, x_{m}, z} \sum_{i=1}^{m} f_{i}\left(x_{i}\right) \quad \text { sujeto a } x_{i}=z \quad(i=1, \ldots, m) .
+\]</div>
+<p>Compruebe que las actualizaciones de los $x_{i}$ se pueden hacer de forma
+paralela y escriba la fórmula explícita para el nuevo $z$ (minimizando una suma
+de cuadrados). Calcule el residual primal y el residual dual y explique su
+significado en términos de las condiciones KKT.</p></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p117" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p117"><p>Es el problema de <a class="ext" href="convexa.html#clase-c20:def-admm" target="_blank" rel="noopener">ADMM</a> con $x=(x_{1},\dots,x_{m})$,
+$f(x)=\sum_{i}f_{i}(x_{i})$, $g\equiv0$, $A=I_{mn}$,
+$B=-(I_{n};\dots;I_{n})$ y $c=0$. Con $y=(y_{1},\dots,y_{m})$,</p>
+<div class="display">\[
+  \Lag_{\rho}(x,z,y)=\sum_{i=1}^{m}\Bigl(f_{i}(x_{i})+\langle y_{i},x_{i}-z\rangle+\tfrac\rho2\lVert x_{i}-z\rVert^{2}\Bigr).
+\]</div>
+<p><strong>Paso en $x$.</strong> Para $z^{k}$ fijo, $\Lag_{\rho}$ es una suma de términos
+que dependen cada uno de un solo $x_{i}$ $\Rightarrow$ se minimiza por separado,
+en paralelo:</p>
+<div class="display">\[
+  x_{i}^{k+1}=\operatorname*{argmin}_{x_{i}}\Bigl\{f_{i}(x_{i})+\tfrac\rho2\bigl\lVert x_{i}-z^{k}+\tfrac1\rho y_{i}^{k}\bigr\rVert^{2}\Bigr\}
+  =\operatorname{prox}_{f_{i}/\rho}\bigl(z^{k}-\tfrac1\rho y_{i}^{k}\bigr).
+\]</div>
+<p><strong>Paso en $z$.</strong> Hay que minimizar
+$\sum_{i}\bigl(-\langle y_{i}^{k},z\rangle+\frac\rho2\lVert x_{i}^{k+1}-z\rVert^{2}\bigr)$,
+una suma de cuadrados: el gradiente
+$\sum_{i}\bigl(-y_{i}^{k}+\rho(z-x_{i}^{k+1})\bigr)=0$ da</p>
+<div class="display">\[
+  z^{k+1}=\frac1m\sum_{i=1}^{m}\Bigl(x_{i}^{k+1}+\tfrac1\rho y_{i}^{k}\Bigr)=\bar x^{k+1}+\tfrac1\rho\bar y^{k}.
+\]</div>
+<p><strong>Paso dual.</strong> $y_{i}^{k+1}=y_{i}^{k}+\rho(x_{i}^{k+1}-z^{k+1})$. Sumando
+y usando la fórmula de $z^{k+1}$, $\sum_{i}y_{i}^{k+1}=m\bar y^{k}+\rho m(\bar x^{k+1}-z^{k+1})=0$:
+desde la primera iteración $\bar y^{k}=0$ y $z^{k+1}=\bar x^{k+1}$, el promedio.</p>
+<p><strong>Residuos.</strong> Por <a class="ext" href="convexa.html#clase-c20:prop-residuos" target="_blank" rel="noopener">residuos primal y dual</a>, con
+$r=Ax+Bz-c$ y $s=\rho A\trans B(z^{k+1}-z^{k})$,</p>
+<div class="display">\[
+  r^{k+1}=\bigl(x_{i}^{k+1}-z^{k+1}\bigr)_{i=1}^{m},\qquad
+  s^{k+1}=-\rho\bigl(z^{k+1}-z^{k}\bigr)_{i=1}^{m},
+\]</div>
+<p>con $\lVert r^{k+1}\rVert^{2}=\sum_{i}\lVert x_{i}^{k+1}-z^{k+1}\rVert^{2}$ y
+$\lVert s^{k+1}\rVert=\sqrt m\,\rho\lVert z^{k+1}-z^{k}\rVert$.</p>
+<p><strong>KKT.</strong> Las <a class="ext" href="convexa.html#clase-c18:def-kkt" target="_blank" rel="noopener">condiciones KKT</a> del problema son</p>
+<div class="display">\[
+  x_{i}=z\ \ (\text{factibilidad}),\qquad
+  0\in\partial f_{i}(x_{i})+y_{i}\ \ (\text{estacionariedad en }x_{i}),\qquad
+  \textstyle\sum_{i}y_{i}=0\ \ (\text{estacionariedad en }z).
+\]</div>
+<p>La tercera se cumple exacta en cada iteración, como se vio. La segunda se
+cumple con error: la optimalidad del paso en $x$ es
+$0\in\partial f_{i}(x_{i}^{k+1})+y_{i}^{k}+\rho(x_{i}^{k+1}-z^{k})$, es decir</p>
+<div class="display">\[
+  0\in\partial f_{i}(x_{i}^{k+1})+y_{i}^{k+1}+\rho\bigl(z^{k+1}-z^{k}\bigr)
+  =\partial f_{i}(x_{i}^{k+1})+y_{i}^{k+1}-s_{i}^{k+1}.
+\]</div>
+<p>$\Rightarrow r^{k}$ mide cuánto falta para el consenso (factibilidad primal) y
+$s^{k}$ cuánto falta para la estacionariedad (factibilidad dual). Si los dos se
+anulan, $(x^{k},z^{k},y^{k})$ cumple KKT.  □</p></div>
+<h4 id="ejercicios-convexa-x16">Tarea 15</h4>
+<p>En esta tarea se usa <a class="ext" href="convexa.html#clase-c20:def-pdhg" target="_blank" rel="noopener">PDHG</a> con $\theta=1$ para
+$\min_{x}\max_{y}f(x)+\langle Kx,y\rangle-g^{*}(y)$:</p>
+<div class="display">\[
+  y^{k+1}=\operatorname{prox}_{\sigma g^{*}}\bigl(y^{k}+\sigma K\bar x^{k}\bigr),\qquad
+  x^{k+1}=\operatorname{prox}_{\tau f}\bigl(x^{k}-\tau K\trans y^{k+1}\bigr),\qquad
+  \bar x^{k+1}=2x^{k+1}-x^{k},
+\]</div>
+<p>con $\bar x^{0}=x^{0}$ y $\tau\sigma\lVert K\rVert^{2}&lt;1$, que es lo que pide la
+<a class="ext" href="convexa.html#clase-c20:teo-pdhg" target="_blank" rel="noopener">convergencia de PDHG</a>.</p>
+<div class="stmt ejercicio" id="ej:t15-1"><div class="head">Ejercicio 1</div><div class="body"><p>Sean $K \in \mathbb{R}^{m \times n}, b \in \mathbb{R}^{n}$ y $\lambda&gt;0$.
+Considere</p>
+<div class="display">\[
+  \min _{x \in \mathbb{R}^{n}} \frac{1}{2}\|x-b\|^{2}+\lambda\|K x\|_{2} .
+\]</div>
+<ol class="lista"><li><p>Escriba el problema de silla e identifique $g^{*}$ para
+    $g(z)=\lambda\|z\|_{2}$. Exprese su proximal como proyección sobre una bola
+    euclidiana cerrada.</p></li><li><p>Deduzca las actualizaciones de PDHG con $\theta=1$, incluyendo una
+    fórmula explícita para el proximal primal.</p></li><li><p>A partir de las condiciones de optimalidad de cada paso, construya dos
+    elementos de los conjuntos
+    $\partial f\left(x^{k+1}\right)+K^{\top} y^{k+1}$ y
+    $\partial g^{*}\left(y^{k+1}\right)-K x^{k+1}$. Explique por qué son
+    residuos computables.</p></li></ol></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p118" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p118"><p><em>a)</em> $f(x)=\frac12\lVert x-b\rVert^{2}$, $g=\lambda\lVert\cdot\rVert_{2}$ y
+$g^{*}=\delta_{\lambda B_{2}}$, $\lambda B_{2}=\{y:\lVert y\rVert_{2}\leq\lambda\}$
+(<a class="ext" href="convexa.html#clase-c11:ej-norma" target="_blank" rel="noopener">conjugada de una norma</a>). Por
+<a class="ext" href="convexa.html#clase-c19:prop-compuesto" target="_blank" rel="noopener">el problema compuesto como min-max</a>,</p>
+<div class="display">\[
+  \min_{x}\ \max_{\lVert y\rVert_{2}\leq\lambda}\ \tfrac12\lVert x-b\rVert^{2}+\langle Kx,y\rangle,
+\]</div>
+<p>y por <a class="ext" href="convexa.html#clase-c17:ej-indicadora" target="_blank" rel="noopener">la indicadora</a>, para todo $\sigma&gt;0$,</p>
+<div class="display">\[
+  \operatorname{prox}_{\sigma g^{*}}(v)=\operatorname{proj}_{\lambda B_{2}}(v)=\min\Bigl\{1,\frac{\lambda}{\lVert v\rVert_{2}}\Bigr\}v .
+\]</div>
+<p><em>b)</em> $\operatorname{prox}_{\tau f}(v)$ minimiza
+$\frac12\lVert x-b\rVert^{2}+\frac1{2\tau}\lVert x-v\rVert^{2}$:
+$x-b+\frac1\tau(x-v)=0\Rightarrow\operatorname{prox}_{\tau f}(v)=\frac{v+\tau b}{1+\tau}$.
+$\therefore$</p>
+<div class="display">\[
+  y^{k+1}=\operatorname{proj}_{\lambda B_{2}}\bigl(y^{k}+\sigma K\bar x^{k}\bigr),\qquad
+  x^{k+1}=\frac{x^{k}-\tau K\trans y^{k+1}+\tau b}{1+\tau},\qquad
+  \bar x^{k+1}=2x^{k+1}-x^{k}.
+\]</div>
+<p><em>c)</em> Por la <a class="ext" href="convexa.html#clase-c17:prop-caracterizacion" target="_blank" rel="noopener">caracterización del
+proximal</a>, $p=\operatorname{prox}_{\gamma h}(v)\iff\frac{v-p}\gamma\in\partial h(p)$.</p>
+<ul class="lista"><li><p>Paso primal:
+    $\frac{x^{k}-\tau K\trans y^{k+1}-x^{k+1}}\tau\in\partial f(x^{k+1})$
+    $\Rightarrow$</p>
+<div class="display">\[
+      p^{k+1}:=\frac{x^{k}-x^{k+1}}\tau\in\partial f(x^{k+1})+K\trans y^{k+1}.
+    \]</div></li><li><p>Paso dual:
+    $\frac{y^{k}+\sigma K\bar x^{k}-y^{k+1}}\sigma\in\partial g^{*}(y^{k+1})$
+    $\Rightarrow$</p>
+<div class="display">\[
+      d^{k+1}:=\frac{y^{k}-y^{k+1}}\sigma+K\bigl(\bar x^{k}-x^{k+1}\bigr)\in\partial g^{*}(y^{k+1})-Kx^{k+1}.
+    \]</div></li></ul>
+<p>Son los <a class="ext" href="convexa.html#clase-c20:prop-pdhg-residuos" target="_blank" rel="noopener">residuos de PDHG</a>. Las
+<a class="ext" href="convexa.html#clase-c19:prop-silla-compuesto" target="_blank" rel="noopener">condiciones de punto de silla</a> son
+$0\in\partial f(x)+K\trans y$ y $0\in\partial g^{*}(y)-Kx$, así que
+$(p^{k+1},d^{k+1})$ mide cuánto le falta a $(x^{k+1},y^{k+1})$ para ser silla,
+y si los dos son $0$ lo es. Son computables porque solo usan diferencias de
+iterados y productos por $K$ que el método ya hace, sin conocer la solución ni
+evaluar $\partial g^{*}$. Aquí, como $f$ es suave, también
+$p^{k+1}=x^{k+1}-b+K\trans y^{k+1}$.  □</p></div>
+<div class="stmt ejercicio" id="ej:t15-2"><div class="head">Ejercicio 2</div><div class="body"><p>Sean $K \in \mathbb{R}^{m \times n}, b \in \mathbb{R}^{n}$ y $\lambda&gt;0$.
+Considere</p>
+<div class="display">\[
+  \min _{x \in \mathbb{R}^{n}} \frac{1}{2}\|x-b\|^{2}+\lambda\|K x\|_{1} .
+\]</div>
+<ol class="lista"><li><p>Escriba el problema de silla e identifique $g^{*}$ para
+    $g(z)=\lambda\|z\|_{1}$. Exprese su proximal como proyección sobre una bola
+    euclidiana cerrada.</p></li><li><p>Deduzca las actualizaciones de PDHG con $\theta=1$, incluyendo una
+    fórmula explícita para el proximal primal.</p></li><li><p>Deduzca el problema dual y la brecha de dualidad.</p></li><li><p>Encuentre las condiciones KKT del problema.</p></li><li><p>Derive las actualizaciones de ADMM y compare con las de PDHG.</p></li></ol></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p119" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p119"><p><em>a)</em> $f(x)=\frac12\lVert x-b\rVert^{2}$, $g=\lambda\lVert\cdot\rVert_{1}$,
+y $g^{*}=\delta_{\lambda B_{\infty}}$ con
+$\lambda B_{\infty}=\{y:\lVert y\rVert_{\infty}\leq\lambda\}=[-\lambda,\lambda]^{m}$.
+Es el ejemplo de <a class="ext" href="convexa.html#clase-c20:ej-tv-pdhg" target="_blank" rel="noopener">variación total con PDHG</a>, con $K$
+en lugar de $D$:</p>
+<div class="display">\[
+  \min_{x}\ \max_{\lVert y\rVert_{\infty}\leq\lambda}\ \tfrac12\lVert x-b\rVert^{2}+\langle Kx,y\rangle .
+\]</div>
+<p>El proximal es la proyección sobre la bola de $\lVert\cdot\rVert_{\infty}$, una
+caja, que se hace coordenada a coordenada:</p>
+<div class="display">\[
+  \bigl(\operatorname{prox}_{\sigma g^{*}}(v)\bigr)_{j}=\bigl(\operatorname{proj}_{\lambda B_{\infty}}(v)\bigr)_{j}=\max\bigl\{-\lambda,\min\{v_{j},\lambda\}\bigr\}.
+\]</div>
+<p><em>b)</em> El proximal primal es el del Ejercicio 1,
+$\operatorname{prox}_{\tau f}(v)=\frac{v+\tau b}{1+\tau}$:</p>
+<div class="display">\[
+  y^{k+1}=\operatorname{proj}_{[-\lambda,\lambda]^{m}}\bigl(y^{k}+\sigma K\bar x^{k}\bigr),\qquad
+  x^{k+1}=\frac{x^{k}-\tau K\trans y^{k+1}+\tau b}{1+\tau},\qquad
+  \bar x^{k+1}=2x^{k+1}-x^{k}.
+\]</div>
+<p><em>c)</em> Con el <a class="ext" href="convexa.html#clase-c12:def-par" target="_blank" rel="noopener">par primal-dual de Fenchel</a>,
+$d^{\star}=\sup_{y}-f^{*}(-K\trans y)-g^{*}(y)$. Como
+$f^{*}(w)=\sup_{x}\langle w,x\rangle-\frac12\lVert x-b\rVert^{2}=\langle w,b\rangle+\frac12\lVert w\rVert^{2}$,</p>
+<div class="display">\[
+  -f^{*}(-K\trans y)=\langle Kb,y\rangle-\tfrac12\lVert K\trans y\rVert^{2}
+  =\tfrac12\lVert b\rVert^{2}-\tfrac12\lVert b-K\trans y\rVert^{2},
+\]</div>
+<p>y el dual es</p>
+<div class="display">\[
+  \max_{\lVert y\rVert_{\infty}\leq\lambda}\ D(y):=\tfrac12\lVert b\rVert^{2}-\tfrac12\lVert b-K\trans y\rVert^{2}.
+\]</div>
+<p>$f$ y $g$ son finitas en todo el espacio, así que hay
+<a class="ext" href="convexa.html#clase-c12:def-slater" target="_blank" rel="noopener">Slater</a>, y por <a class="ext" href="convexa.html#clase-c12:teo-fuerte" target="_blank" rel="noopener">dualidad fuerte</a>
+$p^{\star}=d^{\star}$ con el dual alcanzado. La brecha de un par $x$,
+$\lVert y\rVert_{\infty}\leq\lambda$ es</p>
+<div class="display">\[
+  \mathcal{G}(x,y)=\tfrac12\lVert x-b\rVert^{2}+\lambda\lVert Kx\rVert_{1}-\tfrac12\lVert b\rVert^{2}+\tfrac12\lVert b-K\trans y\rVert^{2}\geq0,
+\]</div>
+<p>y es $0$ si y solo si $x$ e $y$ son óptimos. El óptimo primal se recupera del
+dual con $x^{\star}=b-K\trans y^{\star}$, por d).</p>
+<p><em>d)</em> Con $z=Kx$: $\min_{x,z}\frac12\lVert x-b\rVert^{2}+\lambda\lVert z\rVert_{1}$
+sujeto a $Kx-z=0$. Las <a class="ext" href="convexa.html#clase-c18:def-kkt" target="_blank" rel="noopener">condiciones KKT</a>, con multiplicador
+$y$, son</p>
+<div class="display">\[
+  x^{\star}-b+K\trans y^{\star}=0,\qquad y^{\star}\in\lambda\,\partial\lVert\cdot\rVert_{1}(z^{\star}),\qquad Kx^{\star}=z^{\star},
+\]</div>
+<p>es decir, coordenada a coordenada,</p>
+<div class="display">\[
+  y_{j}^{\star}=\lambda\operatorname{sgn}\bigl((Kx^{\star})_{j}\bigr)\ \text{si}\ (Kx^{\star})_{j}\neq0,
+  \qquad
+  y_{j}^{\star}\in[-\lambda,\lambda]\ \text{si}\ (Kx^{\star})_{j}=0 .
+\]</div>
+<p>Sin desigualdades y con $F$ finita hay Slater, así que son necesarias
+(<a class="ext" href="convexa.html#clase-c18:teo-kkt-nec" target="_blank" rel="noopener">necesidad</a>) y suficientes
+(<a class="ext" href="convexa.html#clase-c18:teo-kkt-suf" target="_blank" rel="noopener">suficiencia</a>). Por
+<a class="ext" href="convexa.html#clase-c11:teo-fenchel-young" target="_blank" rel="noopener">Fenchel–Young</a>, la segunda es
+$Kx^{\star}\in\partial g^{*}(y^{\star})$, que es la segunda
+<a class="ext" href="convexa.html#clase-c19:prop-silla-compuesto" target="_blank" rel="noopener">condición de silla</a>.</p>
+<p><em>e)</em> En el problema de d), $A=K$, $B=-I$, $c=0$, y en la
+<a class="ext" href="convexa.html#clase-c20:obs-escalada" target="_blank" rel="noopener">forma escalada</a> de ADMM, con $u=y/\rho$:</p>
+<div class="display">\[
+  \begin{aligned}
+  x^{k+1}&amp;=\operatorname*{argmin}_{x}\tfrac12\lVert x-b\rVert^{2}+\tfrac\rho2\lVert Kx-z^{k}+u^{k}\rVert^{2}
+   \iff(I+\rho K\trans K)\,x^{k+1}=b+\rho K\trans(z^{k}-u^{k}),\\
+  z^{k+1}&amp;=\operatorname{prox}_{(\lambda/\rho)\lVert\cdot\rVert_{1}}\bigl(Kx^{k+1}+u^{k}\bigr)=S_{\lambda/\rho}\bigl(Kx^{k+1}+u^{k}\bigr),\\
+  u^{k+1}&amp;=u^{k}+Kx^{k+1}-z^{k+1},
+  \end{aligned}
+\]</div>
+<p>con $S$ el <a class="ext" href="convexa.html#clase-c17:ej-umbral" target="_blank" rel="noopener">umbral suave</a>. Comparación:</p>
+<div class="display">\[
+  \begin{array}{lll}
+  &amp; \text{ADMM} &amp; \text{PDHG}\\
+  \text{paso en }x &amp; \text{sistema con }I+\rho K\trans K &amp; \text{solo }K\trans y\text{ y una combinación afín}\\
+  \text{proximal} &amp; \text{de }g\text{: umbral suave} &amp; \text{de }g^{*}\text{: recorte a }[-\lambda,\lambda]\\
+  \text{parámetros} &amp; \text{cualquier }\rho&gt;0 &amp; \tau\sigma\lVert K\rVert^{2}&lt;1
+  \end{array}
+\]</div>
+<p>Los dos proximales están ligados por la
+<a class="ext" href="convexa.html#clase-c17:teo-identidad" target="_blank" rel="noopener">identidad de Moreau</a>:
+$S_{\lambda}(v)=v-\operatorname{proj}_{[-\lambda,\lambda]^{m}}(v)$. ADMM conviene
+si $I+\rho K\trans K$ se factoriza una vez; PDHG, si solo se pueden hacer
+productos por $K$ y $K\trans$ (<a class="ext" href="convexa.html#clase-c20:obs-admm-pdhg" target="_blank" rel="noopener">ADMM frente a PDHG</a>).  □</p></div>
+<div class="stmt ejercicio" id="ej:t15-3"><div class="head">Ejercicio 3$^{*}$</div><div class="body"><p>Sean $a_{1}, \ldots, a_{n} \in \mathbb{R}^{d}$, y sea $G=(V, E)$ un grafo no
+dirigido, con $V=\{1, \ldots, n\}$ y pesos $w_{e}&gt;0$. Sea
+$A \in \mathbb{R}^{n \times d}$ la matriz cuyas filas son $a_{i}^{\top}$, y sea
+$D \in \mathbb{R}^{|E| \times n}$ una matriz de incidencia de $G$, con una
+orientación arbitraria de las aristas. Para $\lambda&gt;0$, considere</p>
+<div class="display">\[
+  \min _{U \in \mathbb{R}^{n \times d}} P_{\lambda}(U):=\frac{1}{2}\|U-A\|_{F}^{2}+\lambda \sum_{e \in E} w_{e}\left\|(D U)_{e}\right\|_{1} . \tag{1}
+\]</div>
+<p>La fila $u_{i}^{\top}$ de $U$ se interpreta como el centro asociado a la
+observación $a_{i}$.</p>
+<ol class="lista"><li><p>Demuestre que (1) tiene un único minimizador. Interprete los dos
+    términos de la función objetivo y pruebe que la orientación de las aristas
+    elegida para construir $D$ no altera el problema.</p></li><li><p>Muestre que el problema se separa por coordenadas: si $U_{: r}$ y
+    $A_{: r}$ son las columnas de índice $r$, entonces cada una resuelve una
+    regularización por variación total escalar sobre el grafo. Explique por qué
+    puede ocurrir que dos centros compartan una coordenada sin coincidir como
+    vectores en $\mathbb{R}^{d}$.</p></li><li><p>Suponga $n=2$ y $E=\{\{1,2\}\}$, con peso $w&gt;0$. Halle explícitamente la
+    diferencia óptima $u_{1}^{\star}-u_{2}^{\star}$ en términos de
+    $a_{1}-a_{2}$, utilizando el operador de umbralización suave coordenada a
+    coordenada con umbral $2 \lambda w$. Use esta fórmula para mostrar, mediante
+    un ejemplo en $\mathbb{R}^{2}$, que los agrupamientos con penalización
+    $\ell_{1}$ no son, en general, invariantes bajo rotaciones de los datos.</p></li><li><p>Suponga que $G$ es conexo y defina
+    $\bar{a}=\frac{1}{n} \sum_{i=1}^{n} a_{i}$. Demuestre que, cuando
+    $\lambda \rightarrow \infty$, $U_{\lambda}^{\star} \rightarrow \mathbf{1} \bar{a}^{\top}$.
+    Sugerencia: compare el valor óptimo con el de $U=\mathbf{1} \bar{a}^{\top}$;
+    use la conectividad para identificar todos los puntos con $DU=0$.</p></li></ol></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p120" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p120"><p>Es el <a class="ext" href="convexa.html#clase-c20:ej-clustering" target="_blank" rel="noopener">clustering convexo</a> con pesos sobre un grafo.
+Para la arista $e$ orientada de $i$ a $j$, la fila $e$ de $D$ es
+$e_{i}\trans-e_{j}\trans$ y $(DU)_{e}=u_{i}\trans-u_{j}\trans$.</p>
+<p><em>a)</em> $\frac12\lVert U-A\rVert_{F}^{2}$ es $1$-fuertemente convexa y la
+penalización es convexa y finita $\Rightarrow P_{\lambda}$ es continua,
+$1$-<a class="ext" href="convexa.html#clase-c8:def-fuerte" target="_blank" rel="noopener">fuertemente convexa</a> y coerciva, pues
+$P_{\lambda}(U)\geq\frac12\lVert U-A\rVert_{F}^{2}$. Existe un minimizador por
+<a class="ext" href="convexa.html#clase-c7:cor-coerciva" target="_blank" rel="noopener">coercividad</a> y es único por
+<a class="ext" href="convexa.html#clase-c8:cor-fuerte-unico" target="_blank" rel="noopener">convexidad fuerte</a>.  □</p>
+<p>El primer término es la fidelidad: cada centro cerca de su dato. El segundo
+fusiona: penaliza las diferencias entre centros vecinos con una norma $\ell_{1}$,
+que <a class="ext" href="convexa.html#clase-c17:ej-umbral" target="_blank" rel="noopener">anula exactamente</a> coordenadas, y así produce
+coordenadas iguales; los nodos con centros iguales forman un grupo, y $\lambda$
+grande da menos grupos. Cambiar la orientación de $e$ multiplica la fila $e$ de
+$D$ por $-1$, y $\lVert-(DU)_{e}\rVert_{1}=\lVert(DU)_{e}\rVert_{1}$: el objetivo
+no cambia.  □</p>
+<p><em>b)</em> $\lVert U-A\rVert_{F}^{2}=\sum_{r}\lVert U_{:r}-A_{:r}\rVert^{2}$ y
+$\lVert(DU)_{e}\rVert_{1}=\sum_{r}\lvert(DU_{:r})_{e}\rvert$ $\Rightarrow$</p>
+<div class="display">\[
+  P_{\lambda}(U)=\sum_{r=1}^{d}\Bigl(\tfrac12\lVert U_{:r}-A_{:r}\rVert^{2}+\lambda\lVert WDU_{:r}\rVert_{1}\Bigr),
+  \qquad W=\operatorname{diag}(w_{e}),
+\]</div>
+<p>una suma de funciones de columnas distintas, así que $U^{\star}_{:r}$ resuelve
+$\min_{v\in\mathbb{R}^{n}}\frac12\lVert v-A_{:r}\rVert^{2}+\lambda\lVert WDv\rVert_{1}$, que es
+la <a class="ext" href="convexa.html#clase-c19:ej-tv" target="_blank" rel="noopener">variación total</a> escalar sobre el grafo. Cada columna
+decide sus fusiones por su cuenta, con sus propios datos: puede pasar que
+$(u_{i})_{r}=(u_{j})_{r}$ en una coordenada y $(u_{i})_{r&#x27;}\neq(u_{j})_{r&#x27;}$ en
+otra. Lo muestra c): con $a_{1}-a_{2}=(\frac12,2)$ y $2\lambda w=1$,
+$u_{1}^{\star}-u_{2}^{\star}=(0,1)$.</p>
+<p><em>c)</em> Por b), basta una coordenada: minimizar
+$\frac12(u_{1}-\alpha_{1})^{2}+\frac12(u_{2}-\alpha_{2})^{2}+\lambda w\lvert u_{1}-u_{2}\rvert$.
+Con $s=u_{1}+u_{2}$ y $t=u_{1}-u_{2}$,
+$(u_{1}-\alpha_{1})^{2}+(u_{2}-\alpha_{2})^{2}=\frac12(s-\alpha_{1}-\alpha_{2})^{2}+\frac12\bigl(t-(\alpha_{1}-\alpha_{2})\bigr)^{2}$,
+y el problema se separa:</p>
+<div class="display">\[
+  s^{\star}=\alpha_{1}+\alpha_{2},\qquad
+  t^{\star}=\operatorname*{argmin}_{t}\tfrac12\bigl(t-(\alpha_{1}-\alpha_{2})\bigr)^{2}+2\lambda w\lvert t\rvert=S_{2\lambda w}(\alpha_{1}-\alpha_{2}),
+\]</div>
+<p>por el <a class="ext" href="convexa.html#clase-c17:ej-umbral" target="_blank" rel="noopener">umbral suave</a>. $\therefore$</p>
+<div class="display">\[
+  u_{1}^{\star}-u_{2}^{\star}=S_{2\lambda w}(a_{1}-a_{2})\ \text{coordenada a coordenada},
+  \qquad u_{1}^{\star}+u_{2}^{\star}=a_{1}+a_{2}.
+\]</div>
+<p><strong>No invariancia.</strong> Sea $2\lambda w=\frac45$, $a_{1}=(1,0)$, $a_{2}=(0,0)$.
+Entonces $u_{1}^{\star}-u_{2}^{\star}=S_{4/5}(1,0)=(\frac15,0)\neq0$: dos grupos.
+Rotando los datos $45^{\circ}$, $Ra_{1}=(\frac1{\sqrt2},\frac1{\sqrt2})$,
+$Ra_{2}=0$, y como $\frac1{\sqrt2}&lt;\frac45$,
+$S_{4/5}(\frac1{\sqrt2},\frac1{\sqrt2})=(0,0)$: un solo grupo. Si el método fuera
+invariante, los centros de los datos rotados serían los rotados, y su
+diferencia $R(\frac15,0)\neq0$. La razón es que $\lVert\cdot\rVert_{1}$ no es
+invariante por rotaciones, a diferencia de $\lVert\cdot\rVert_{2}$.  □</p>
+<p><em>d)</em> Sea $\bar U=\mathbf 1\bar a\trans$. Sus filas son iguales
+$\Rightarrow D\bar U=0$ y $P_{\lambda}(\bar U)=\frac12\lVert\bar U-A\rVert_{F}^{2}=:C$, que
+no depende de $\lambda$. Por optimalidad, $P_{\lambda}(U_{\lambda}^{\star})\leq C$:</p>
+<div class="display">\[
+  \tfrac12\lVert U_{\lambda}^{\star}-A\rVert_{F}^{2}\leq C,
+  \qquad
+  \sum_{e}w_{e}\lVert(DU_{\lambda}^{\star})_{e}\rVert_{1}\leq\frac C\lambda\xrightarrow[\lambda\to\infty]{}0 .
+\]</div>
+<p>Así $(U_{\lambda}^{\star})$ está acotada y $DU_{\lambda}^{\star}\to0$, porque
+$w_{e}&gt;0$. Sea $\tilde U$ el límite de una subsucesión $\lambda_{k}\to\infty$.
+Por continuidad, $D\tilde U=0$ y $\frac12\lVert\tilde U-A\rVert_{F}^{2}\leq C$.</p>
+<p>$DU=0$ dice $u_{i}=u_{j}$ en cada arista, y como $G$ es conexo, por caminos,
+todas las filas son iguales: $\{U:DU=0\}=\{\mathbf 1v\trans:v\in\mathbb{R}^{d}\}$.
+Así $\tilde U=\mathbf 1v\trans$ con
+$\frac12\sum_{i}\lVert v-a_{i}\rVert^{2}\leq C=\frac12\sum_{i}\lVert\bar a-a_{i}\rVert^{2}$.
+Pero $v\mapsto\frac12\sum_{i}\lVert v-a_{i}\rVert^{2}$ es estrictamente convexa
+con gradiente $\sum_{i}(v-a_{i})$, que se anula solo en $\bar a$: su único
+minimizador es $\bar a$ $\Rightarrow v=\bar a$. Toda subsucesión convergente
+tiene límite $\mathbf 1\bar a\trans$ y la sucesión está acotada
+$\Rightarrow U_{\lambda}^{\star}\to\mathbf 1\bar a\trans$.  □</p></div>
+<h4 id="ejercicios-convexa-x17">Tarea 16</h4>
+<p>En esta tarea, $\Qcono{k+1}=\{(t,u)\in\mathbb{R}\times\mathbb{R}^{k}:\lVert u\rVert_{2}\leq t\}$
+es el <a class="ext" href="convexa.html#clase-c4:ej-segundo-orden" target="_blank" rel="noopener">cono de segundo orden</a> (de Lorentz) y
+$\Qcono{r}_{k+2}=\{(u,s,t)\in\mathbb{R}^{k}\times\mathbb{R}\times\mathbb{R}:\lVert u\rVert_{2}^{2}\leq2st,\ s,t\geq0\}$
+el <a class="ext" href="convexa.html#clase-c21:prop-rotado" target="_blank" rel="noopener">cono rotado</a>, que cumple</p>
+<div class="display">\[
+  (u,s,t)\in\Qcono{r}_{k+2}\iff\bigl(s+t,\ (\sqrt2\,u,\ s-t)\bigr)\in\Qcono{k+2},
+\]</div>
+<p>porque $2\lVert u\rVert^{2}+(s-t)^{2}\leq(s+t)^{2}\iff\lVert u\rVert^{2}\leq2st$.
+Los tres conos de la tarea son los <a class="ext" href="convexa.html#clase-c21:ej-conos" target="_blank" rel="noopener">conos estándar</a>.</p>
+<div class="stmt ejercicio" id="ej:t16-1"><div class="head">Ejercicio 1</div><div class="body"><p>Escriba los siguientes problemas como LP, SOCP o SDP, según corresponda.
+Identifique las variables auxiliares y el cono utilizado en cada caso.</p>
+<ol class="lista"><li><p>$\min _{x}\|A x-b\|_{\infty}$.</p></li><li><p>$\min_{x} c^{\top} x$ sujeto a
+    $\left\|A_{i} x+b_{i}\right\|_{2} \leq c_{i}^{\top} x+d_{i}, i=1, \ldots, m$.</p></li><li><p>$\min _{x} x^{\top} Q x+c^{\top} x$ con $Q \succeq 0$.</p></li><li><p>$\min_{X} \lambda_{\text {máx}}(X)$ sujeto a restricciones lineales sobre
+    $X \in \mathbb{S}^{n}$.</p></li><li><p>Para $\lambda&gt;0$, reformule</p>
+<div class="display">\[
+      \min _{x} \frac{1}{2}\|A x-b\|_{2}^{2}+\lambda\|x\|_{1} \quad \text { sujeto a } \quad\|D x-e\|_{2} \leq \rho,
+    \]</div>
+<p>utilizando un cono rotado, un ortante y un cono de Lorentz.</p></li></ol></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p121" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p121"><p><em>a)</em> <strong>LP.</strong> Auxiliar $t\in\mathbb{R}$, con
+$\lVert Ax-b\rVert_{\infty}\leq t\iff-t\mathbf 1\leq Ax-b\leq t\mathbf 1$:</p>
+<div class="display">\[
+  \min_{x,t}\ t\quad\text{s.a.}\quad\bigl(t\mathbf 1-Ax+b,\ t\mathbf 1+Ax-b\bigr)\in\mathbb{R}^{2m}_{+} .
+\]</div>
+<p>Cono: el ortante.</p>
+<p><em>b)</em> <strong>SOCP</strong> (<a class="ext" href="convexa.html#clase-c21:def-socp" target="_blank" rel="noopener">definición</a>), sin auxiliares: cada restricción dice que la imagen
+afín $(c_{i}\trans x+d_{i},\ A_{i}x+b_{i})$ está en $\Qcono{k_{i}+1}$, con $k_{i}$
+el número de filas de $A_{i}$:</p>
+<div class="display">\[
+  \min_{x}\ c\trans x\quad\text{s.a.}\quad\bigl(c_{i}\trans x+d_{i},\ A_{i}x+b_{i}\bigr)\in\Qcono{k_{i}+1},\quad i=1,\dots,m .
+\]</div>
+<p><em>c)</em> <strong>SOCP.</strong> $Q\succeq0\Rightarrow Q=F\trans F$ (por ejemplo
+$F=Q^{1/2}$), y $x\trans Qx=\lVert Fx\rVert^{2}$. Auxiliar $t$ para el
+epígrafo:</p>
+<div class="display">\[
+  \min_{x,t}\ t+c\trans x\quad\text{s.a.}\quad\bigl(Fx,\ \tfrac12,\ t\bigr)\in\Qcono{r}_{k+2},
+\]</div>
+<p>porque $\lVert Fx\rVert^{2}\leq2\cdot\frac12\cdot t=t$, y en el óptimo
+$t=x\trans Qx$. Es la <a class="ext" href="convexa.html#clase-c21:ej-qp" target="_blank" rel="noopener">programación cuadrática como SOCP</a>. En Lorentz: $\lVert Fx\rVert^{2}\leq t\iff
+\bigl(t+1,\ (2Fx,\ t-1)\bigr)\in\Qcono{k+2}$, pues
+$4\lVert Fx\rVert^{2}+(t-1)^{2}\leq(t+1)^{2}\iff\lVert Fx\rVert^{2}\leq t$.</p>
+<p><em>d)</em> <strong>SDP.</strong> Si $X=P\Lambda P\trans$, entonces
+$tI-X=P(tI-\Lambda)P\trans$ tiene valores propios $t-\lambda_{i}(X)$, así que
+$\lambda_{\max}(X)\leq t\iff tI-X\succeq0$. Con auxiliar $t$:</p>
+<div class="display">\[
+  \min_{X,t}\ t\quad\text{s.a.}\quad tI-X\in\PSD{n},\quad\langle A_{j},X\rangle=b_{j}\ (j=1,\dots,p).
+\]</div>
+<p>Cono: <a class="ext" href="convexa.html#clase-c4:ej-psd" target="_blank" rel="noopener">$\PSD{n}$</a>. Es el ejemplo del
+<a class="ext" href="convexa.html#clase-c21:ej-valor-propio" target="_blank" rel="noopener">máximo valor propio</a>.</p>
+<p><em>e)</em> Auxiliares $s\in\mathbb{R}$ para $\frac12\lVert Ax-b\rVert^{2}$ y
+$w\in\mathbb{R}^{n}$ para $\lvert x_{i}\rvert$:</p>
+<div class="display">\[
+  \begin{aligned}
+  \min_{x,s,w}\ \ &amp; s+\lambda\mathbf 1\trans w\\
+  \text{s.a.}\ \ &amp; (Ax-b,\ s,\ 1)\in\Qcono{r}_{m+2} &amp;&amp; \bigl(\tfrac12\lVert Ax-b\rVert^{2}\leq s\bigr),\\
+  &amp; (w-x,\ w+x)\in\mathbb{R}^{2n}_{+} &amp;&amp; \bigl(\lvert x_{i}\rvert\leq w_{i}\bigr),\\
+  &amp; (\rho,\ Dx-e)\in\Qcono{p+1} &amp;&amp; \bigl(\lVert Dx-e\rVert_{2}\leq\rho\bigr).
+  \end{aligned}
+\]</div>
+<p>En la primera, $\lVert Ax-b\rVert^{2}\leq2\cdot s\cdot1$. Fijado $x$, lo mejor es
+$s=\frac12\lVert Ax-b\rVert^{2}$ y $w_{i}=\lvert x_{i}\rvert$, así que el valor
+óptimo y los $x$ óptimos son los del original.  □</p></div>
+<div class="stmt ejercicio" id="ej:t16-2"><div class="head">Ejercicio 2</div><div class="body"><p>Pruebe que, para $A=A^{\top}$ y $C \succ 0$,</p>
+<div class="display">\[
+  \left(\begin{array}{cc}
+  A &amp; B \\
+  B^{\top} &amp; C
+  \end{array}\right) \succeq 0 \quad \Longleftrightarrow \quad A-B C^{-1} B^{\top} \succeq 0 .
+\]</div>
+<p>Use el resultado para expresar la desigualdad $\|B x-d\|_{2}^{2} \leq t$ como una
+restricción semidefinida lineal en $(x, t)$, y compárela con su representación
+mediante un cono de segundo orden rotado.</p></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p122" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p122"><p>Sean $M$ la matriz por bloques, $S=A-BC^{-1}B\trans$ y
+$E=</p>
+<div class="display">\begin{pmatrix}I&amp;-BC^{-1}\\0&amp;I\end{pmatrix}</div>
+<p>$, invertible. Entonces</p>
+<div class="display">\[
+  EM=\begin{pmatrix}S&amp;0\\B\trans&amp;C\end{pmatrix},
+  \qquad
+  EME\trans=\begin{pmatrix}S&amp;0\\B\trans&amp;C\end{pmatrix}\begin{pmatrix}I&amp;0\\-C^{-1}B\trans&amp;I\end{pmatrix}
+  =\begin{pmatrix}S&amp;0\\0&amp;C\end{pmatrix}.
+\]</div>
+<p>Como $v\trans(EME\trans)v=(E\trans v)\trans M(E\trans v)$ y $E\trans$ es
+biyectiva, $M\succeq0\iff EME\trans\succeq0\iff S\succeq0$ y $C\succeq0$, y lo
+segundo ya vale. $\therefore M\succeq0\iff S\succeq0$. Es el
+<a class="ext" href="convexa.html#clase-c21:prop-schur" target="_blank" rel="noopener">complemento de Schur</a>, con los bloques en el otro orden.  □</p>
+<p><strong>La desigualdad.</strong> Con el resultado aplicado a los bloques $t$ ($1\times1$),
+$(Bx-d)\trans$ y $C=I\succ0$,</p>
+<div class="display">\[
+  \lVert Bx-d\rVert_{2}^{2}\leq t
+  \iff t-(Bx-d)\trans I^{-1}(Bx-d)\geq0
+  \iff\begin{pmatrix}t&amp;(Bx-d)\trans\\Bx-d&amp;I\end{pmatrix}\succeq0,
+\]</div>
+<p>y la matriz es afín en $(x,t)$: es una desigualdad matricial lineal de tamaño
+$(p+1)\times(p+1)$, con $p$ las filas de $B$.</p>
+<p><strong>Con el cono rotado.</strong> $\lVert Bx-d\rVert^{2}\leq2\cdot t\cdot\frac12$, es
+decir $(Bx-d,\ t,\ \frac12)\in\Qcono{r}_{p+2}$: un vector de $p+2$ entradas en vez
+de una matriz con $(p+1)^{2}$. Las dos describen el mismo conjunto, pero la
+cónica de segundo orden es más barata. De hecho la LMI de arriba es de la forma
+<em>flecha</em>, y toda restricción de segundo orden es una LMI de ese tipo:
+$(t,u)\in\Qcono{k+1}\iff</p>
+<div class="display">\begin{pmatrix}t&amp;u\trans\\u&amp;tI\end{pmatrix}</div>
+<p>\succeq0$
+(Schur con $C=tI$ si $t&gt;0$).  □</p></div>
+<div class="stmt ejercicio" id="ej:t16-3"><div class="head">Ejercicio 3</div><div class="body"><p>Sea $B \in \mathbb{R}^{p \times q}$ y denote por $\|B\|_{2}$ su norma espectral
+(el mayor valor singular).</p>
+<ol class="lista"><li><p>Para $t&gt;0$, utilice el complemento de Schur para probar que</p>
+<div class="display">\[
+      \|B\|_{2} \leq t \quad \Longleftrightarrow \quad\left(\begin{array}{cc}
+      t I_{p} &amp; B \\
+      B^{\top} &amp; t I_{q}
+      \end{array}\right) \succeq 0 .
+    \]</div></li><li><p>Verifique que la equivalencia sigue siendo válida cuando $t=0$ y
+    explique por qué la desigualdad matricial también obliga a $t \geq 0$.</p></li><li><p>Dados $B_{0}, \ldots, B_{m} \in \mathbb{R}^{p \times q}$, formule como
+    un SDP el problema</p>
+<div class="display">\[
+      \min _{x \in \mathbb{R}^{m}}\left\|B_{0}+\sum_{i=1}^{m} x_{i} B_{i}\right\|_{2} \quad \text { sujeto a } \quad G x \leq h .
+    \]</div></li></ol></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p123" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p123"><p>Sea $M_{t}$ la matriz por bloques.</p>
+<p><em>a)</em> $t&gt;0\Rightarrow tI_{q}\succ0$, y por el Ejercicio 2,</p>
+<div class="display">\[
+  M_{t}\succeq0\iff tI_{p}-\tfrac1tBB\trans\succeq0\iff t^{2}I_{p}-BB\trans\succeq0
+  \iff\lambda_{\max}(BB\trans)\leq t^{2}\iff\lVert B\rVert_{2}\leq t,
+\]</div>
+<p>porque los valores propios de $BB\trans$ son los cuadrados de los valores
+singulares de $B$, y $t&gt;0$.  □</p>
+<p><em>b)</em> $t=0$: $\lVert B\rVert_{2}\leq0\iff B=0$, y
+$M_{0}=</p>
+<div class="display">\begin{pmatrix}0&amp;B\\B\trans&amp;0\end{pmatrix}</div>
+<p>$. Si $B=0$, $M_{0}=0\succeq0$.
+Si $B_{ij}\neq0$, con $v=(e_{i},-\operatorname{sgn}(B_{ij})e_{j})$,
+$v\trans M_{0}v=2e_{i}\trans B(-\operatorname{sgn}(B_{ij})e_{j})=-2\lvert B_{ij}\rvert&lt;0$
+$\Rightarrow M_{0}\not\succeq0$. Así vale la equivalencia.</p>
+<p>Y $M_{t}\succeq0\Rightarrow t=e_{1}\trans M_{t}e_{1}\geq0$: la diagonal de una
+semidefinida es no negativa. Para $t&lt;0$ fallan los dos lados, pues
+$\lVert B\rVert_{2}\geq0&gt;t$, y la equivalencia vale para todo $t\in\mathbb{R}$.  □</p>
+<p><em>c)</em> Con $B(x)=B_{0}+\sum_{i}x_{i}B_{i}$, afín en $x$, y una auxiliar $t$,
+por a) y b):</p>
+<div class="display">\[
+  \min_{x,t}\ t\quad\text{s.a.}\quad
+  \begin{pmatrix}tI_{p}&amp;B(x)\\B(x)\trans&amp;tI_{q}\end{pmatrix}\succeq0,\qquad Gx\leq h .
+\]</div>
+<p>La primera es una LMI en $(x,t)$:
+$tI_{p+q}+\sum_{i}x_{i}</p>
+<div class="display">\begin{pmatrix}0&amp;B_{i}\\B_{i}\trans&amp;0\end{pmatrix}</div>
+<p>+</p>
+<div class="display">\begin{pmatrix}0&amp;B_{0}\\B_{0}\trans&amp;0\end{pmatrix}</div>
+<p>\succeq0$,
+y la segunda es $\operatorname{diag}(h-Gx)\succeq0$, que se pone como otro bloque
+diagonal.  □</p></div>
+<div class="stmt ejercicio" id="ej:t16-4"><div class="head">Ejercicio 4</div><div class="body"><p>Sean $C, A_{1}, \ldots, A_{m} \in \mathbb{S}^{n}$, $b \in \mathbb{R}^{m}$ y
+$\mathcal{A}: \mathbb{S}^{n} \rightarrow \mathbb{R}^{m}$ definido por
+$\mathcal{A}(X)_{i}=\left\langle A_{i}, X\right\rangle$. Considere</p>
+<div class="display">\[
+  \min _{X}\langle C, X\rangle \quad \text { sujeto a } \mathcal{A}(X)=b, X \succeq 0 .
+\]</div>
+<ol class="lista"><li><p>Derive su dual e identifique la variable de holgura semidefinida.</p></li><li><p>Pruebe que la diferencia entre los objetivos de dos puntos factibles
+    primal y dual es $\operatorname{tr}(S X)$; explique por qué no es negativa.</p></li><li><p>Suponga que existe $\bar{X} \succ 0$ con $\mathcal{A}(\bar{X})=b$ y que
+    el valor óptimo primal es finito. ¿Qué garantiza el teorema de Slater
+    respecto de los valores óptimos y del alcance del óptimo dual?</p></li></ol></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p124" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p124"><p>Denotemos $\mathcal{A}^{*}(y)=\sum_{i}y_{i}A_{i}$, que cumple
+$\langle\mathcal{A}^{*}(y),X\rangle=\sum_{i}y_{i}\langle A_{i},X\rangle=\langle y,\mathcal{A}(X)\rangle$.</p>
+<p><em>a)</em> Se pone $X\succeq0$ en el objetivo,
+$F=\langle C,\cdot\rangle+\delta_{\PSD{n}}$
+(<a class="ext" href="convexa.html#clase-c18:obs-conjunto" target="_blank" rel="noopener">restricción de conjunto</a>), y solo se dualizan las
+igualdades. Con multiplicador $-y$,</p>
+<div class="display">\[
+  q(y)=\inf_{X\succeq0}\Bigl\{\langle C,X\rangle-\langle y,\mathcal{A}(X)-b\rangle\Bigr\}
+  =\langle b,y\rangle+\inf_{X\succeq0}\langle C-\mathcal{A}^{*}(y),X\rangle .
+\]</div>
+<p>El ínfimo de una función lineal sobre un cono es $0$ si es no negativa en el
+cono y $-\infty$ si no. Por la <a class="ext" href="convexa.html#clase-c4:ej-psd" target="_blank" rel="noopener">autodualidad de $\PSD{n}$</a>,
+$\langle Z,X\rangle\geq0$ para todo $X\succeq0$ si y solo si $Z\succeq0$. En
+efecto, $\Leftarrow$ es $\operatorname{tr}(ZX)=\operatorname{tr}(Z^{1/2}XZ^{1/2})\geq0$,
+y $\Rightarrow$ sale de $X=vv\trans$. $\therefore$</p>
+<div class="display">\[
+  \max_{y,S}\ \langle b,y\rangle\quad\text{s.a.}\quad\sum_{i=1}^{m}y_{i}A_{i}+S=C,\quad S\succeq0,
+\]</div>
+<p>con $S=C-\mathcal{A}^{*}(y)$ la holgura semidefinida. Es el
+<a class="ext" href="convexa.html#clase-c21:prop-dual" target="_blank" rel="noopener">dual cónico</a> con $K=\PSD{n}$
+(<a class="ext" href="convexa.html#clase-c21:def-sdp" target="_blank" rel="noopener">programa semidefinido</a>).</p>
+<p><em>b)</em> Si $X$ es factible primal e $(y,S)$ dual,</p>
+<div class="display">\[
+  \langle C,X\rangle-\langle b,y\rangle=\langle\mathcal{A}^{*}(y)+S,X\rangle-\langle\mathcal{A}(X),y\rangle
+  =\langle S,X\rangle=\operatorname{tr}(SX),
+\]</div>
+<p>y $\operatorname{tr}(SX)=\operatorname{tr}(S^{1/2}XS^{1/2})\geq0$, porque
+$S^{1/2}XS^{1/2}\succeq0$. Es <a class="ext" href="convexa.html#clase-c21:prop-brecha-sdp" target="_blank" rel="noopener">la brecha en SDP</a>.  □</p>
+<p><em>c)</em> Con el $F$ de a), $D=\operatorname{dom}F=\PSD{n}$, cuyo interior relativo en
+$\Sym{n}$ es su interior $\{X\succ0\}$. Así $\bar X\succ0$ con
+$\mathcal{A}(\bar X)=b$ es exactamente la
+<a class="ext" href="convexa.html#clase-c18:def-slater" target="_blank" rel="noopener">condición de Slater</a>, y con $p^{\star}\in\mathbb{R}$ la
+<a class="ext" href="convexa.html#clase-c18:teo-fuerte" target="_blank" rel="noopener">dualidad fuerte</a> (o directamente
+<a class="ext" href="convexa.html#clase-c21:teo-slater" target="_blank" rel="noopener">Slater para programas cónicos</a>, <em>a)</em>) garantiza:</p>
+<ul class="lista"><li><p>$p^{\star}=d^{\star}$, sin brecha;</p></li><li><p>el dual <em>alcanza</em> su óptimo: existe $(y^{\star},S^{\star})$ con
+    $\langle b,y^{\star}\rangle=p^{\star}$.</p></li></ul>
+<p>No garantiza que el primal alcance el suyo: para eso haría falta Slater en el
+dual, un $y$ con $C-\mathcal{A}^{*}(y)\succ0$. Si además hay un $X^{\star}$
+óptimo, por b) $\operatorname{tr}(S^{\star}X^{\star})=0$
+(<a class="ext" href="convexa.html#clase-c21:prop-complementariedad-sdp" target="_blank" rel="noopener">complementariedad en SDP</a>), y como las dos son
+semidefinidas y $\operatorname{tr}(SX)=\lVert S^{1/2}X^{1/2}\rVert_{F}^{2}$,
+$S^{\star}X^{\star}=0$: la holgura complementaria.  □</p></div>
+<div class="stmt ejercicio" id="ej:t16-5"><div class="head">Ejercicio 5</div><div class="body"><p>Sea $W \in \mathbb{S}^{n}$ una matriz simétrica de pesos, con $w_{i i}=0$ y
+$w_{i j} \geq 0$ para $i \neq j$. Una partición de los vértices se representa
+mediante $x \in\{-1,1\}^{n}$, sin exigir que los dos grupos tengan igual
+tamaño. Considere el problema no convexo</p>
+<div class="display">\[
+  p^{\star}=\min \left\{x^{\top} W x: x_{i}^{2}=1, i=1, \ldots, n\right\} .
+\]</div>
+<ol class="lista"><li><p>Introduzca multiplicadores $\nu_{i} \in \mathbb{R}$ para las igualdades
+    $x_{i}^{2}=1$ y derive el dual lagrangiano del problema original. Muestre
+    que se puede escribir como</p>
+<div class="display">\[
+      \max_{\nu \in \mathbb{R}^{n}}-\sum_{i=1}^{n} \nu_{i} \quad \text { sujeto a } \quad W+\operatorname{diag}(\nu) \succeq 0,
+    \]</div>
+<p>donde $\operatorname{diag}(\nu)$ denota la matriz diagonal cuyas entradas
+    son las componentes de $\nu$.</p></li><li><p>Utilizando $X=x x^{\top}$, justifique la relajación</p>
+<div class="display">\[
+      \begin{aligned}
+      \min _{X \in \mathbb{S}^{n}} &amp; \operatorname{tr}(W X) \\
+      \text { sujeto a } &amp; X_{i i}=1, \quad i=1, \ldots, n, \\
+      &amp; X \succeq 0 .
+      \end{aligned}
+    \]</div>
+<p>Explique por qué su valor óptimo es una cota inferior de $p^{\star}$ y qué
+    concluye si una solución óptima $X^{\star}$ tiene rango uno.</p></li><li><p>Derive el dual cónico de esta relajación. Verifique que $X=I_{n}$ es
+    estrictamente factible y que el conjunto factible es compacto. Concluya que
+    la relajación y el dual lagrangiano del problema no convexo tienen el mismo
+    valor óptimo.</p></li><li><p>Relacione la partición con el peso de un corte mediante</p>
+<div class="display">\[
+      \operatorname{Cut}(x)=\frac{1}{4} \sum_{i, j=1}^{n} w_{i j}-\frac{1}{4} x^{\top} W x .
+    \]</div>
+<p>Precise qué cota proporciona la relajación SDP para el máximo peso de un
+    corte.</p></li></ol></div></div>
+<button class="proof-btn" type="button" aria-expanded="false" data-t="ejercicios-convexa-p125" data-titulo="1">Ver: Alternativa 1</button><div class="proof" id="ejercicios-convexa-p125"><p><em>a)</em></p>
+<div class="display">\[
+  \Lag(x,\nu)=x\trans Wx+\sum_{i}\nu_{i}(x_{i}^{2}-1)=x\trans\bigl(W+\operatorname{diag}(\nu)\bigr)x-\mathbf 1\trans\nu .
+\]</div>
+<p>Si $W+\operatorname{diag}(\nu)\succeq0$, la forma cuadrática es $\geq0$ y vale
+$0$ en $x=0$ $\Rightarrow q(\nu)=-\mathbf 1\trans\nu$. Si no, hay $v$ con
+$v\trans(W+\operatorname{diag}(\nu))v&lt;0$, y con $x=sv$, $s\to\infty$,
+$q(\nu)=-\infty$. $\therefore$ el dual es
+$\max_{\nu}-\sum_{i}\nu_{i}$ sujeto a $W+\operatorname{diag}(\nu)\succeq0$. Y
+vale la <a class="ext" href="convexa.html#clase-c18:teo-debil" target="_blank" rel="noopener">dualidad débil</a>, que no usa convexidad: si
+$x_{i}^{2}=1$, $q(\nu)\leq\Lag(x,\nu)=x\trans Wx$.  □</p>
+<p><em>b)</em> Si $x\in\{-1,1\}^{n}$, $X=xx\trans$ cumple $X\succeq0$,
+$X_{ii}=x_{i}^{2}=1$ y $\operatorname{tr}(WX)=x\trans Wx$. El conjunto factible
+de la relajación contiene a todos los $xx\trans$ con el mismo valor, así que su
+mínimo $p_{\mathrm{SDP}}$ cumple $p_{\mathrm{SDP}}\leq p^{\star}$. Lo que se
+relaja es la condición de rango uno: $X=xx\trans$ con $x_{i}^{2}=1$ es lo mismo
+que $X\succeq0$, $X_{ii}=1$ y $\operatorname{rango}X=1$.</p>
+<p>Si $X^{\star}$ tiene rango uno, $X^{\star}=vv\trans$ por ser semidefinida, con
+$v_{i}^{2}=X^{\star}_{ii}=1$, así que $v$ es factible para el original y</p>
+<div class="display">\[
+  p^{\star}\leq v\trans Wv=\operatorname{tr}(WX^{\star})=p_{\mathrm{SDP}}\leq p^{\star}
+  \ \Longrightarrow\ v\ \text{es óptimo y}\ p_{\mathrm{SDP}}=p^{\star}.
+\]</div>
+<p><em>c)</em> Es el SDP del Ejercicio 4 con $C=W$, $A_{i}=e_{i}e_{i}\trans$ y
+$b=\mathbf 1$, pues $\langle e_{i}e_{i}\trans,X\rangle=X_{ii}$. Su dual es</p>
+<div class="display">\[
+  \max_{y}\ \mathbf 1\trans y\quad\text{s.a.}\quad W-\operatorname{diag}(y)=S\succeq0,
+\]</div>
+<p>y con $\nu=-y$ es exactamente el dual lagrangiano de a).</p>
+<p>$I_{n}\succ0$ e $(I_{n})_{ii}=1$: estrictamente factible. El conjunto factible es
+cerrado, por ser intersección de $\PSD{n}$, que es cerrado, con un afín, y
+acotado: los menores principales $2\times2$ de $X\succeq0$ dan
+$X_{ij}^{2}\leq X_{ii}X_{jj}=1$, así que $\lvert X_{ij}\rvert\leq1$. Compacto y no
+vacío $\Rightarrow$ el mínimo se alcanza por <a class="ext" href="convexa.html#clase-c7:teo-weierstrass" target="_blank" rel="noopener">Weierstrass</a>
+y $p_{\mathrm{SDP}}\in\mathbb{R}$. Con Slater, el Ejercicio 4 <em>c)</em> da
+$p_{\mathrm{SDP}}=d_{\mathrm{SDP}}$ con el dual alcanzado. $\therefore$</p>
+<div class="display">\[
+  p_{\mathrm{SDP}}=d_{\mathrm{SDP}}=\max\Bigl\{-\textstyle\sum_{i}\nu_{i}:W+\operatorname{diag}(\nu)\succeq0\Bigr\}\leq p^{\star}:
+\]</div>
+<p>la relajación SDP y el dual lagrangiano dan la misma cota.  □</p>
+<p><em>d)</em> Para $x\in\{-1,1\}^{n}$, $\frac{1-x_{i}x_{j}}2$ vale $1$ si $i$ y $j$
+están en grupos distintos y $0$ si no. Con $W$ simétrica y $w_{ii}=0$,</p>
+<div class="display">\[
+  \operatorname{Cut}(x)=\sum_{i&lt;j}w_{ij}\frac{1-x_{i}x_{j}}2
+  =\frac14\sum_{i,j}w_{ij}-\frac14\sum_{i,j}w_{ij}x_{i}x_{j}
+  =\frac14\sum_{i,j}w_{ij}-\frac14x\trans Wx,
+\]</div>
+<p>que es el peso de las aristas que cruzan la partición. Maximizar el corte es
+minimizar $x\trans Wx$:
+$\max_{x}\operatorname{Cut}(x)=\frac14\sum_{i,j}w_{ij}-\frac14p^{\star}$, y con
+$p_{\mathrm{SDP}}\leq p^{\star}$,</p>
+<div class="display">\[
+  \max_{x\in\{-1,1\}^{n}}\operatorname{Cut}(x)\leq\frac14\sum_{i,j}w_{ij}-\frac14p_{\mathrm{SDP}}
+  \leq\frac14\sum_{i,j}w_{ij}+\frac14\sum_{i}\nu_{i}
+\]</div>
+<p>para todo $\nu$ con $W+\operatorname{diag}(\nu)\succeq0$: cada dual factible
+certifica una cota superior del corte máximo, y la mejor es la del SDP. Es el
+ejemplo de <a class="ext" href="convexa.html#clase-c21:ej-maxcut" target="_blank" rel="noopener">Max-Cut</a>.  □</p></div>
+<h3 id="ejercicios-convexa-x18">Los ejemplos de las notas que hacen falta aquí</h3>
 <p>Cada entrada es un ejemplo de las lecture notes, con el capítulo donde vive y
 el ejercicio que se apoya en él.</p>
-<h4 id="ejercicios-convexa-x14">Cálculo diferencial (§1)</h4>
+<h4 id="ejercicios-convexa-x19">Cálculo diferencial (§1)</h4>
 <div class="stmt ejercicio" id="ej:not-cuadratica"><div class="head">La cuadrática</div><div class="body"><p>$f(x) = \tfrac{1}{2}\lVert Ax-b\rVert^{2}$ tiene
 $\nabla f(x) = A\trans(Ax-b)$ y $Hf(x) = A\trans A$.</p></div></div>
 <p>Con $A=I$ es la función que se minimiza para proyectar, y es el gradiente
@@ -5069,7 +6540,7 @@ direccionales sí son lineales, y aun así falla la continuidad en uno y la
 diferenciabilidad Fréchet en el otro. La definición de Gâteaux pide
 <em>lineal y acotada</em>, y en $\mathbb{R}^{n}$ lo segundo es gratis, que es lo
 que se usa en el Ejercicio 6 de la Tarea 3.</p>
-<h4 id="ejercicios-convexa-x15">Convexos e interior relativo (§3)</h4>
+<h4 id="ejercicios-convexa-x20">Convexos e interior relativo (§3)</h4>
 <div class="stmt ejercicio" id="ej:not-simplex"><div class="head">Poliedros y el símplex</div><div class="body"><p>Un poliedro $\{x : Ax \leq b\}$ es convexo por ser intersección de
 semiespacios. El símplex $\Delta_{n} = \{x \geq 0 : \mathbf{1}\trans x = 1\}$ es
 la intersección del ortante con un hiperplano, y
@@ -5079,7 +6550,7 @@ Ejercicio 2 de la Tarea 2, para leer $\aff$ y $\rint$; la de envolvente convexa
 en el Ejercicio 2 de la Tarea 5, donde $\sigma_{\Delta_{n}}(y) = \max_{i} y_{i}$
 sale de que el supremo de una lineal sobre una envolvente convexa se alcanza en
 un generador.</p>
-<h4 id="ejercicios-convexa-x16">Conos (§4)</h4>
+<h4 id="ejercicios-convexa-x21">Conos (§4)</h4>
 <div class="stmt ejercicio" id="ej:not-conos"><div class="head">Los cuatro conos autoduales</div><div class="body"><p>$(\mathbb{R}^{n}_{+})^{\circ} = \mathbb{R}^{n}_{+}$; para un subespacio,
 $V^{\circ} = V^{\perp}$; el cono de segundo orden
 $\Qcono{n+1} = \{(t,x) : \lVert x\rVert \leq t\}$ es autodual, y la desigualdad
@@ -5088,7 +6559,7 @@ $\langle A,B\rangle = \tr(A\trans B)$, vía la descomposición espectral.</p></d
 <p>Es el Ejercicio 4 de la Tarea 2 entero. El cono normal en un punto interior es
 $\{0\}$, no vacío, y eso es lo que hace funcionar la suma de Minkowski del
 Ejercicio 1 de la Tarea 6.</p>
-<h4 id="ejercicios-convexa-x17">Proyección y separación (§5)</h4>
+<h4 id="ejercicios-convexa-x22">Proyección y separación (§5)</h4>
 <div class="stmt ejercicio" id="ej:not-proyecciones"><div class="head">Proyecciones explícitas</div><div class="body"><ol class="lista"><li><p>Sobre el ortante $\mathbb{R}^{n}_{+}$:
     $[\operatorname{Proj}(x)]_{i} = \max\{x_{i},0\} = (x_{i})_{+}$.</p></li><li><p>Sobre el hiperplano $H = \{x : \langle a,x\rangle = b\}$ con $a \neq 0$:
     $\operatorname{Proj}_{H}(x) = x - \frac{\langle a,x\rangle-b}{\lVert a\rVert^{2}}\,a$.</p></li><li><p>Sobre la bola $\bar{B}(0;r)$: es $x$ si $\lVert x\rVert \leq r$, y
@@ -5100,7 +6571,7 @@ $\langle z-p, x-p\rangle \leq 0$ para todo $x \in C$ es la que cierra ese
 ejercicio y el 1 de la Tarea 4, y la separación estricta de un punto y un
 convexo cerrado es la del 2 de la Tarea 3, la del 3 de la Tarea 3 y la del 4 de
 la Tarea 4.</p>
-<h4 id="ejercicios-convexa-x18">Funciones convexas (§6)</h4>
+<h4 id="ejercicios-convexa-x23">Funciones convexas (§6)</h4>
 <div class="stmt ejercicio" id="ej:not-max-soporte"><div class="head">Máximo de afines y función de soporte</div><div class="body"><p>$f(x) = \max_{i}\{\langle c_{i},x\rangle+b_{i}\}$ es convexa por ser un supremo
 de afines, y por lo mismo $\sigma_{C}(y) = \sup_{x \in C}\langle y,x\rangle$ es
 convexa para todo $C \neq \varnothing$.</p></div></div>
@@ -5108,7 +6579,7 @@ convexa para todo $C \neq \varnothing$.</p></div></div>
 Tarea 6. La formulación epigráfica, que cambia $\min\max_{i}f_{i}$ por $\min t$
 sujeto a $f_{i}(x) \leq t$, es el mismo truco visto desde el epigrafo, y el
 epigrafo es el objeto del Ejercicio 5 de la Tarea 3.</p>
-<h4 id="ejercicios-convexa-x19">Existencia (§7)</h4>
+<h4 id="ejercicios-convexa-x24">Existencia (§7)</h4>
 <div class="stmt ejercicio" id="ej:not-coerciva"><div class="head">Coercividad</div><div class="body"><p>Si $Q \succ 0$, entonces $f(x) = \tfrac12 x\trans Qx + \langle q,x\rangle + c$ es
 coerciva, pues
 $f(x) \geq \frac{\lambda_{\min}(Q)}{2}\lVert x\rVert^{2} - \lVert q\rVert\lVert x\rVert + c$,
@@ -5118,7 +6589,7 @@ cerrado, convexo y no vacío devuelve la existencia y unicidad de la proyección
 $f - \langle y,\cdot\rangle$ en el Ejercicio 5 de la Tarea 6, con
 $\frac{\mu}{2}$ en lugar de $\frac{\lambda_{\min}}{2}$. Weierstrass sobre un
 conjunto de nivel compacto es lo que se usa en el Ejercicio 4 de la Tarea 3.</p>
-<h4 id="ejercicios-convexa-x20">Regularidad (§8)</h4>
+<h4 id="ejercicios-convexa-x25">Regularidad (§8)</h4>
 <div class="stmt ejercicio" id="ej:not-lipschitz"><div class="head">Convexa y finita implica localmente Lipschitz</div><div class="body"><p>Una función convexa es continua y de hecho localmente Lipschitz en
 $\rint(\operatorname{dom} f)$. En particular, si $f : \mathbb{R}^{n} \to \mathbb{R}$
 es convexa y finita en todo punto, es localmente Lipschitz en todo
@@ -5128,7 +6599,7 @@ el apartado <em>a)</em>. Y las caracterizaciones de primer y segundo orden,
 $f$ convexa $\Longleftrightarrow$ $\nabla f$ monótono $\Longleftrightarrow$
 $Hf \succeq 0$, son las que resuelven el Ejercicio 2 de la Tarea 4 en un
 renglón y el 3 de la misma tarea con una sola Hessiana.</p>
-<h4 id="ejercicios-convexa-x21">Subdiferencial (§9)</h4>
+<h4 id="ejercicios-convexa-x26">Subdiferencial (§9)</h4>
 <div class="stmt ejercicio" id="ej:not-subdif"><div class="head">Los cuatro subdiferenciales de cabecera</div><div class="body"><ol class="lista"><li><p>Si $f$ es diferenciable en $x$, entonces $\partial f(x) = \{\nabla f(x)\}$,
     y recíprocamente un subdiferencial que es un solo vector obliga a que $f$ sea
     diferenciable ahí.</p></li><li><p>$f(t) = |t|$ tiene $\partial f(0) = [-1,1]$.</p></li><li><p>$f(x) = \max_{i}\{\langle a_{i},x\rangle+b_{i}\}$ tiene
@@ -5155,7 +6626,7 @@ cualquiera del dominio. En el
 Ejercicio 3 de la Tarea 5 el que $\partial p(x)$ nunca sea vacío, por ser $p$
 convexa y finita, es justo lo que hace que la igualdad falle cuando no hay
 alcance.</p>
-<h4 id="ejercicios-convexa-x22">Cálculo subdiferencial (§10)</h4>
+<h4 id="ejercicios-convexa-x27">Cálculo subdiferencial (§10)</h4>
 <div class="stmt ejercicio" id="ej:not-reglas"><div class="head">Las tres reglas</div><div class="body"><p>La regla del máximo, $\partial(\max_{i}f_{i})(x) = \conv\bigl(\bigcup_{i \in I(x)}\partial f_{i}(x)\bigr)$;
 la regla de la suma, $\partial(f+g) = \partial f + \partial g$ bajo
 $\rint(\operatorname{dom} f) \cap \rint(\operatorname{dom} g) \neq \varnothing$;
@@ -5165,7 +6636,7 @@ para $f \circ A$.</p></div></div>
 suma, con su calificación, es todo el Ejercicio 1 de la Tarea 6: la hipótesis
 $\bigcap_{i}\rint C_{i} \neq \varnothing$ del enunciado es exactamente la
 calificación aplicada a las indicadoras.</p>
-<h4 id="ejercicios-convexa-x23">Conjugada (§11)</h4>
+<h4 id="ejercicios-convexa-x28">Conjugada (§11)</h4>
 <div class="stmt ejercicio" id="ej:not-conjugadas"><div class="head">Las seis conjugadas de cabecera</div><div class="body"><ol class="lista"><li><p>Afín: si $f(x) = \langle a,x\rangle+b$, entonces
     $f^{*} = \delta_{\{a\}} - b$.</p></li><li><p>Cuadrática: si $Q \succ 0$ y $f(x) = \tfrac12 x\trans Qx$, entonces
     $f^{*}(y) = \tfrac12 y\trans Q^{-1}y$. Con $Q=I$,
@@ -5191,7 +6662,7 @@ tareas: identifica el maximizador en el Ejercicio 4 de la Tarea 5 sin derivar
 nada, da el apartado <em>a)</em> del Ejercicio 2 de la Tarea 6, y con la
 inversión cierra el Ejercicio 5 de la Tarea 6. Fenchel–Moreau es lo que
 convierte la conjugada en representación variacional.</p>
-<h4 id="ejercicios-convexa-x24">Dos reglas de cálculo que no son ejemplos pero se usan igual</h4>
+<h4 id="ejercicios-convexa-x29">Dos reglas de cálculo que no son ejemplos pero se usan igual</h4>
 <div class="stmt ejercicio" id="ej:not-extra"><div class="head">Funciones de soporte e ínfimos parciales</div><div class="body"><p>Para $C,D \neq \varnothing$ y $A$ lineal:
 $\sigma_{C+D} = \sigma_{C}+\sigma_{D}$ y $\sigma_{AC}(y) = \sigma_{C}(A\trans y)$.
 Y si $F(x,z)$ es conjuntamente convexa, entonces $x \mapsto \inf_{z}F(x,z)$ es
@@ -5804,9 +7275,17 @@ $("#toc").addEventListener("click", e => {
 
 /* El idioma va ANTES de construir el indice: decide de que documento se
    construye. */
+/* Un enlace que llega con #<idioma>-<label> (el compendio de ejercicios cita
+   asi las notas, con #clase-c18:teo-farkas) manda sobre el idioma guardado:
+   si no, el ancla esta en el documento escondido y el navegador no se mueve. */
+const hashInicial = (() => {
+  try{ return decodeURIComponent(location.hash.slice(1)); }catch(e){ return ""; }
+})();
 if(CFG.idiomas.length > 1){
+  const delHash = CFG.idiomas.find(x => x.id && hashInicial.startsWith(x.id + "-"));
   const g = recordado("idioma");
-  setIdioma(CFG.idiomas.some(x => x.id === g) ? g : CFG.idiomas[0].id);
+  setIdioma(delHash ? delHash.id
+            : (CFG.idiomas.some(x => x.id === g) ? g : CFG.idiomas[0].id));
 }
 construyeIndice();
 refrescaBotonGlobal();
@@ -5819,6 +7298,17 @@ if(CFG.notaciones.length){
   const guardada = recordado("nota");
   const valida = CFG.notaciones.some(x => x.id === guardada);
   setNota(valida ? guardada : CFG.notaciones[0].id);
+}
+/* El salto al ancla se rehace a mano: al cargar, el documento de ese idioma
+   pudo estar escondido, y MathJax mueve todo al pintar las formulas. */
+if(hashInicial && !CFG.artefacto){
+  const irAncla = () => {
+    const d = document.getElementById(hashInicial);
+    if(d) d.scrollIntoView({block:"start"});
+  };
+  irAncla();
+  window.addEventListener("load", irAncla);
+  window.irAnclaInicial = irAncla;   // la llama pageReady de MathJax
 }
 </script>
 </body>
